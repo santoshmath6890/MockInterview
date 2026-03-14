@@ -1,0 +1,53 @@
+.container {
+    padding: 32px;
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.header h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.header p {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.chartWrapper {
+    margin-top: 16px;
+}
+
+.skillStats {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.skillItem {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.skillItem span {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.progress {
+    width: 100%;
+    height: 6px;
+    background: var(--glass-effect);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.bar {
+    height: 100%;
+    background: linear-gradient(to right, var(--primary-blue), var(--secondary-blue));
+}
