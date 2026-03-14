@@ -1,0 +1,100 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Account {
+  id                 String  @id @default(cuid())
+  userId             String
+  type               String
+  provider           String
+  providerAccountId  String
+  refresh_token      String?
+  access_token       String?
+  expires_at         Int?
+  token_type         String?
+  scope              String?
+  id_token           String?
+  session_state      String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expires      DateTime
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String?   @unique
+  emailVerified DateTime?
+  image         String?
+  readinessScore Float?   @default(0)
+  streakCount   Int?      @default(0)
+  lastActive    DateTime?
+  resumeContent String?
+  skills        String?   // SQLite doesn't support String[]
+  targetRole    String?
+  accounts      Account[]
+  sessions      Session[]
+  interviews    Interview[]
+}
+
+model Interview {
+  id              String    @id @default(cuid())
+  userId          String
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role            String
+  industry        String?
+  type            String?   // hr, technical, behavioral, etc.
+  difficulty      String
+  overallScore    Float?
+  communicationScore Float?
+  technicalScore Float?
+  confidenceScore Float?
+  behavioralFitScore Float?
+  problemSolvingScore Float?
+  feedback        String?
+  evaluationData  String?   // JSON as String for SQLite
+  strengths       String?   // String[] as String for SQLite
+  weaknesses      String?   // String[] as String for SQLite
+  improvementPlan String?
+  createdAt       DateTime  @default(now())
+  messages        Message[]
+}
+
+model Message {
+  id          String   @id @default(cuid())
+  interviewId String
+  interview   Interview @relation(fields: [interviewId], references: [id], onDelete: Cascade)
+  role        String
+  content     String
+  timestamp   DateTime @default(now())
+  
+  // Multimodal Analytics
+  voiceTone   String?
+  speechPace  Float?    // words per minute
+  fillerWords Int?
+  eyeContactScore Float?
+  sentiment   String?
+  nervousnessLevel Float?
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}

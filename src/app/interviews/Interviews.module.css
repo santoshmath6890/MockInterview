@@ -1,0 +1,237 @@
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 80px 24px;
+    animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 48px;
+}
+
+.headerLeft h1 {
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.headerLeft p {
+    color: var(--text-secondary);
+    font-size: 16px;
+}
+
+.filters {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+    gap: 24px;
+}
+
+.searchBar {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    padding: 10px 18px;
+    border-radius: 12px;
+    color: var(--text-secondary);
+}
+
+.searchBar input {
+    background: none;
+    border: none;
+    color: white;
+    width: 100%;
+    font-size: 14px;
+    outline: none;
+}
+
+.filterOptions {
+    display: flex;
+    gap: 12px;
+}
+
+.filterBtn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    padding: 10px 16px;
+    border-radius: 12px;
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.filterBtn:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.interviewList {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.interviewCard {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 32px;
+    border-radius: 20px;
+    transition: all 0.2s ease;
+    cursor: default;
+}
+
+.interviewCard:hover {
+    transform: translateX(4px);
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.cardMain {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.roleIcon {
+    width: 56px;
+    height: 56px;
+    background: rgba(33, 150, 243, 0.1);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-blue);
+    border: 1px solid rgba(33, 150, 243, 0.2);
+}
+
+.info h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: white;
+}
+
+.meta {
+    display: flex;
+    gap: 20px;
+}
+
+.metaItem {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.scoreSection {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.scoreBadge {
+    text-align: right;
+}
+
+.scoreVal {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--primary-blue);
+}
+
+.scoreMax {
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.viewReportBtn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary-blue);
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 10px;
+    background: rgba(33, 150, 243, 0.05);
+    transition: all 0.2s;
+}
+
+.viewReportBtn:hover {
+    background: rgba(33, 150, 243, 0.1);
+    gap: 10px;
+}
+
+.emptyState {
+    text-align: center;
+    padding: 80px 40px;
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.emptyState h3 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+.emptyState p {
+    color: var(--text-secondary);
+    max-width: 400px;
+    margin-bottom: 12px;
+}
+
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+    }
+
+    .filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .interviewCard {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 24px;
+    }
+
+    .scoreSection {
+        justify-content: space-between;
+        padding-top: 16px;
+        border-top: 1px solid var(--glass-border);
+    }
+}

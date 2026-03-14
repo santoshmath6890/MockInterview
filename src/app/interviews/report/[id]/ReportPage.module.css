@@ -1,0 +1,467 @@
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 24px;
+    animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 48px;
+}
+
+.backLink a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+.backLink a:hover {
+    color: var(--primary-blue);
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+}
+
+.primaryBtn,
+.secondaryBtn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.primaryBtn {
+    background: var(--primary-blue);
+    color: white;
+    border: none;
+}
+
+.secondaryBtn {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-primary);
+    border: 1px solid var(--glass-border);
+}
+
+.heroSection {
+    display: flex;
+    align-items: center;
+    gap: 64px;
+    margin-bottom: 64px;
+}
+
+.mainScore {
+    flex-shrink: 0;
+}
+
+.scoreCircle {
+    position: relative;
+    width: 200px;
+    height: 200px;
+}
+
+.circularChart {
+    display: block;
+    margin: 10px auto;
+    max-width: 100%;
+    max-height: 250px;
+}
+
+.circleBg {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.05);
+    stroke-width: 2.8;
+}
+
+.circle {
+    fill: none;
+    stroke: var(--primary-blue);
+    stroke-width: 2.8;
+    stroke-linecap: round;
+    animation: progress 2s ease-out forwards;
+}
+
+@keyframes progress {
+    0% {
+        stroke-dasharray: 0 100;
+    }
+}
+
+.scoreContent {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.scoreNum {
+    display: block;
+    font-size: 48px;
+    font-weight: 800;
+    color: white;
+}
+
+.scoreLabel {
+    font-size: 14px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.heroInfo h1 {
+    font-size: 42px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    line-height: 1.1;
+}
+
+.dateText {
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+}
+
+.badgeRow {
+    display: flex;
+    gap: 16px;
+}
+
+.achievement,
+.difficulty {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.achievement {
+    background: rgba(255, 171, 0, 0.1);
+    color: #FFAB00;
+    border: 1px solid rgba(255, 171, 0, 0.2);
+}
+
+.difficulty {
+    background: rgba(33, 150, 243, 0.1);
+    color: var(--primary-blue);
+    border: 1px solid rgba(33, 150, 243, 0.2);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.card {
+    padding: 32px;
+    border-radius: 24px;
+}
+
+.card h3 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 18px;
+    margin-bottom: 24px;
+    color: white;
+}
+
+.starItem {
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.starItem label {
+    width: 100px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-secondary);
+}
+
+.barContainer {
+    flex: 1;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.barFill {
+    height: 100%;
+    background: var(--primary-blue);
+    border-radius: 4px;
+}
+
+.starItem span {
+    width: 40px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: right;
+}
+
+.feedbackText {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-primary);
+    margin-bottom: 24px;
+}
+
+.recommendations h4 {
+    font-size: 14px;
+    margin-bottom: 12px;
+    color: var(--text-secondary);
+}
+
+.recommendations ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.recommendations li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--text-primary);
+}
+
+.recommendations li svg {
+    color: #4CAF50;
+}
+
+.transcriptSection {
+    margin-top: 24px;
+}
+
+.transcriptList {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    max-height: 600px;
+    overflow-y: auto;
+    padding-right: 12px;
+}
+
+.msgItem {
+    padding: 24px;
+    border-radius: 16px;
+    border: 1px solid var(--glass-border);
+}
+
+.aiMsg {
+    background: rgba(255, 255, 255, 0.02);
+    border-left: 4px solid var(--primary-blue);
+}
+
+.userMsg {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.msgHeader {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.roleName {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-secondary);
+}
+
+.msgTime {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.msgContent {
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* AI Answer Enhancement Styles */
+.enhancedSection {
+    margin: 48px 0;
+    padding: 40px;
+    background: linear-gradient(135deg, rgba(33, 150, 243, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+    border: 1px solid rgba(255, 112, 67, 0.2);
+}
+
+.sectionHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.premiumTag {
+    background: var(--primary-orange);
+    color: white;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+}
+
+.sectionSubtitle {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-bottom: 32px;
+}
+
+.enhancementList {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.enhancementCard {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 20px;
+    padding: 24px;
+    border: 1px solid var(--glass-border);
+}
+
+.enhancedTop {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.impactBadge {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--primary-orange);
+    background: rgba(255, 112, 67, 0.1);
+    padding: 4px 12px;
+    border-radius: 12px;
+}
+
+.logicLabel {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+.qaSplit {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.qaItem label {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+}
+
+.qaItem p {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.originalText {
+    color: var(--text-secondary);
+    border-left: 2px solid var(--glass-border);
+    padding-left: 12px;
+}
+
+.enhancedBox {
+    background: rgba(33, 150, 243, 0.1);
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(33, 150, 243, 0.2);
+    color: #90caf9;
+}
+
+/* Concepts Section */
+.conceptsSection {
+    margin-bottom: 48px;
+}
+
+.conceptGrid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.conceptChip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 10px 18px;
+    border-radius: 30px;
+    border: 1px solid var(--glass-border);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.conceptDot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--primary-orange);
+    box-shadow: 0 0 8px var(--primary-orange);
+}
+
+@media (max-width: 900px) {
+    .heroSection {
+        flex-direction: column;
+        text-align: center;
+        gap: 32px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .heroInfo h1 {
+        font-size: 32px;
+    }
+
+    .container {
+        padding: 40px 16px;
+    }
+}
