@@ -21,7 +21,6 @@
 }
 
 .logo {
-<<<<<<< HEAD
     display: flex;
     align-items: center;
 }
@@ -35,9 +34,6 @@
 
 .logoText {
     font-size: 26px;
-=======
-    font-size: 24px;
->>>>>>> origin/v0.5
     font-weight: 800;
     letter-spacing: -0.5px;
 }

@@ -16,15 +16,11 @@
     flex: 0.4;
     border-radius: var(--radius-lg);
     display: flex;
-<<<<<<< HEAD
     flex-direction: column;
-=======
->>>>>>> origin/v0.5
     justify-content: center;
     align-items: center;
     border-bottom: 2px solid var(--primary-blue);
     background: radial-gradient(circle at center, rgba(33, 150, 243, 0.1), transparent);
-<<<<<<< HEAD
     padding: 1rem;
 }
 
@@ -78,45 +74,6 @@
     color: var(--text-secondary);
     display: block;
     margin-top: 4px;
-=======
-}
-
-.avatarPlaceholder {
-    text-align: center;
-    color: var(--text-secondary);
-}
-
-.waveform {
-    display: flex;
-    gap: 4px;
-    justify-content: center;
-    margin-bottom: 12px;
-}
-
-.bar {
-    width: 4px;
-    height: 24px;
-    background: var(--primary-blue);
-    border-radius: 2px;
-    animation: wave 1s infinite;
-}
-
-@keyframes wave {
-    0% {
-        height: 12px;
-        opacity: 0.5;
-    }
-
-    50% {
-        height: 28px;
-        opacity: 1;
-    }
-
-    100% {
-        height: 12px;
-        opacity: 0.5;
-    }
->>>>>>> origin/v0.5
 }
 
 .transcriptSection {
@@ -139,11 +96,7 @@
 .message {
     padding: 16px;
     border-radius: var(--radius-md);
-<<<<<<< HEAD
     max-width: 85%;
-=======
-    max-width: 80%;
->>>>>>> origin/v0.5
 }
 
 .aiMsg {
@@ -154,7 +107,6 @@
 
 .userMsg {
     align-self: flex-end;
-<<<<<<< HEAD
     background: rgba(255, 255, 255, 0.05);
     border-right: 3px solid var(--primary-orange);
 }
@@ -165,18 +117,10 @@
     align-items: center;
     margin-bottom: 0.5rem;
 }
-
-=======
-    background: var(--surface-light);
-    border-right: 3px solid var(--primary-orange);
-}
-
->>>>>>> origin/v0.5
 .roleLabel {
     font-size: 10px;
     font-weight: 700;
     color: var(--text-secondary);
-<<<<<<< HEAD
 }
 
 .miniMetrics {
@@ -184,192 +128,17 @@
     gap: 0.75rem;
     font-size: 0.7rem;
     color: var(--text-muted);
-=======
-    display: block;
-    margin-bottom: 4px;
-}
-
-.inputArea {
-    padding: 24px;
-    border-top: 1px solid var(--glass-border);
-}
-
-.input {
-    width: 100%;
-    height: 80px;
-    padding: 12px;
-    border-radius: var(--radius-md);
-    border: 1px solid var(--glass-border);
-    color: var(--text-primary);
-    font-family: inherit;
-    font-size: 14px;
-    resize: none;
-    margin-bottom: 16px;
-}
-
-.controls {
-    display: flex;
-    justify-content: space-between;
-}
-
-.micBtn {
-    background: var(--glass-effect);
-    border: 1px solid var(--glass-border);
-    color: var(--text-primary);
-    padding: 8px 24px;
-    border-radius: var(--radius-md);
-    cursor: pointer;
-}
-
-.activeMic {
-    background: var(--primary-orange);
-    animation: pulse 1s infinite;
-}
-
-@keyframes pulse {
-    0% {
-        transform: scale(1);
-    }
-
-    50% {
-        transform: scale(1.05);
-    }
-
-    100% {
-        transform: scale(1);
-    }
-}
-
-.sidebar {
-    width: 320px;
-    padding: 24px;
-    border-radius: var(--radius-lg);
-}
-
-.roleName {
-    font-size: 18px;
-    font-weight: 700;
-    margin-top: 12px;
-    color: var(--text-primary);
-}
-
-.statusLabel {
-    font-size: 12px;
-    color: var(--text-secondary);
-    display: block;
-    margin-top: 4px;
-}
-
-.activeWave {
-    background: var(--primary-orange);
-    animation: wave 0.6s infinite alternate;
-}
-
-/* Typing Indicator */
-.typing {
-    display: flex;
-    gap: 4px;
-    width: fit-content;
-    padding: 12px 16px;
-}
-
-.dot {
-    width: 6px;
-    height: 6px;
-    background: var(--text-secondary);
-    border-radius: 50%;
-    animation: bounce 1.4s infinite ease-in-out both;
-}
-
-.dot:nth-child(1) {
-    animation-delay: -0.32s;
-}
-
-.dot:nth-child(2) {
-    animation-delay: -0.16s;
-}
-
-@keyframes bounce {
-
-    0%,
-    80%,
-    100% {
-        transform: scale(0);
-    }
-
-    40% {
-        transform: scale(1.0);
-    }
-}
-
-.timeTag {
-    font-size: 10px;
-    color: var(--text-secondary);
-    margin-top: 4px;
-    display: block;
-}
-
-/* Sidebar Enhancements */
-.insightHeader {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 8px;
-}
-
-.scoreText {
-    font-weight: 700;
-    color: var(--primary-blue);
-}
-
-.insightHint {
-    font-size: 11px;
-    color: var(--primary-orange);
-    margin-top: 8px;
-    font-style: italic;
-}
-
-.skillBank {
-    margin-top: 32px;
-}
-
-.skillBank h4 {
-    font-size: 14px;
-    margin-bottom: 12px;
-    color: var(--text-secondary);
-}
-
-.tagGrid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.skillTag {
-    background: var(--glass-effect);
-    border: 1px solid var(--glass-border);
-    padding: 4px 10px;
-    border-radius: var(--radius-sm);
-    font-size: 11px;
-    color: var(--text-primary);
->>>>>>> origin/v0.5
 }
 
 .inputArea {
     display: flex;
-<<<<<<< HEAD
     gap: 12px;
     align-items: center;
     padding: 20px;
-=======
-    gap: 16px;
-    align-items: center;
-    padding: 24px;
->>>>>>> origin/v0.5
     background: rgba(255, 255, 255, 0.02);
     border-top: 1px solid var(--glass-border);
 }
 
-<<<<<<< HEAD
 .voiceToggle {
     background: var(--glass-effect);
     border: 1px solid var(--glass-border);
@@ -385,208 +154,35 @@
 }
 
 .textInputWrapper {
-=======
-.voiceBtn {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--glass-effect);
-    border: 1px solid var(--glass-border);
-    border-radius: var(--radius-md);
-    padding: 10px 16px;
-    color: var(--text-secondary);
-    cursor: pointer;
-    white-space: nowrap;
-    transition: all var(--transition-fast);
-}
-
-.voiceActive {
-    color: var(--primary-blue);
-    border-color: var(--primary-blue);
-    background: rgba(33, 150, 243, 0.1);
-}
-
-.inputWrapper {
->>>>>>> origin/v0.5
     flex: 1;
     position: relative;
     display: flex;
     align-items: center;
 }
 
-<<<<<<< HEAD
 .textInputWrapper input {
     width: 100%;
     padding: 12px 16px;
-=======
-.inputWrapper input {
-    width: 100%;
-    padding: 14px 18px;
-    padding-right: 80px;
->>>>>>> origin/v0.5
     border-radius: var(--radius-md);
     border: 1px solid var(--glass-border);
     background: var(--glass-effect);
     color: var(--text-primary);
-<<<<<<< HEAD
-}
-
 .micBtn {
     position: absolute;
     right: 8px;
     padding: 6px;
-=======
-    font-size: 15px;
-}
-
-.listenBtn {
-    position: absolute;
-    right: 8px;
-    padding: 8px 16px;
->>>>>>> origin/v0.5
     border-radius: var(--radius-sm);
     background: var(--primary-orange);
     color: white;
     border: none;
-<<<<<<< HEAD
     cursor: pointer;
-=======
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.2s;
->>>>>>> origin/v0.5
 }
 
 .listening {
     background: #ff3d00;
     box-shadow: 0 0 15px rgba(255, 61, 0, 0.4);
-<<<<<<< HEAD
     animation: pulse-mic 1.5s infinite;
 }
-
-.sendBtn {
-    background: var(--primary-blue);
-    color: white;
-    border: none;
-    padding: 10px;
-    border-radius: var(--radius-md);
-    cursor: pointer;
-}
-
-.sidePanel {
-    width: 320px;
-    padding: 24px;
-    border-radius: var(--radius-lg);
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-}
-
-.metricGrid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1rem;
-}
-
-.metricCard {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 0.75rem;
-    background: rgba(255, 255, 255, 0.03);
-    border-radius: var(--radius-md);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.metricIcon {
-    color: var(--primary-blue);
-}
-
-.metricData label {
-    display: block;
-    font-size: 0.7rem;
-    color: var(--text-muted);
-}
-
-.metricData span {
-    font-size: 1rem;
-    font-weight: 600;
-}
-
-.statCard {
-    background: rgba(255, 255, 255, 0.02);
-    padding: 1rem;
-    border-radius: var(--radius-md);
-}
-
-.statInfo {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 0.5rem;
-    font-size: 0.8rem;
-}
-
-.progressBar {
-    width: 100%;
-    height: 6px;
-    background: rgba(255, 255, 255, 0.05);
-=======
-    animation: pulse 1.5s infinite;
-}
-
-@keyframes pulse {
-    0% {
-        transform: scale(1);
-    }
-
-    50% {
-        transform: scale(1.05);
-    }
-
-    100% {
-        transform: scale(1);
-    }
-}
-
-.sendBtn {
-    width: 48px;
-    height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: var(--radius-md);
-    flex-shrink: 0;
-    background: var(--primary-blue);
-    color: var(--text-primary);
-}
-
-.finishSection {
-    margin-top: auto;
-    padding-top: 32px;
-}
-
-.insightCard {
-    margin-top: 24px;
-}
-
-.insightCard span {
-    font-size: 12px;
-    color: var(--text-secondary);
-    display: block;
-    margin-bottom: 8px;
-}
-
-.progress {
-    width: 100%;
-    height: 6px;
-    background: var(--glass-effect);
->>>>>>> origin/v0.5
-    border-radius: 3px;
-    overflow: hidden;
-}
-
-<<<<<<< HEAD
 .progressFill {
     height: 100%;
     background: linear-gradient(90deg, var(--primary-blue), var(--primary-orange));
@@ -657,61 +253,4 @@
     .container { flex-direction: column; height: auto; }
     .sidePanel { width: 100%; order: 2; }
     .mainInterface { order: 1; }
-=======
-.bar {
-    height: 100%;
-    background: linear-gradient(to right, var(--primary-blue), var(--accent-color));
-}
-
-@media (max-width: 1024px) {
-    .container {
-        flex-direction: column;
-        height: auto;
-        min-height: calc(100vh - 72px);
-        overflow: visible;
-    }
-
-    .sidebar {
-        width: 100%;
-        order: 2;
-    }
-
-    .mainInterface {
-        order: 1;
-        height: 800px;
-    }
-}
-
-@media (max-width: 768px) {
-    .container {
-        padding: 16px;
-    }
-
-    .mainInterface {
-        height: 600px;
-    }
-
-    .inputArea {
-        flex-direction: column;
-        padding: 16px;
-        gap: 12px;
-    }
-
-    .voiceBtn {
-        width: 100%;
-        justify-content: center;
-    }
-
-    .inputWrapper {
-        width: 100%;
-    }
-
-    .sendBtn {
-        width: 100%;
-    }
-
-    .transcriptSection {
-        border-radius: var(--radius-md);
-    }
->>>>>>> origin/v0.5
 }

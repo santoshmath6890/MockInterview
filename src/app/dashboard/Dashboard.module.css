@@ -62,10 +62,7 @@
 .leftColumn {
     display: flex;
     flex-direction: column;
-<<<<<<< HEAD
     gap: 32px;
-=======
->>>>>>> origin/v0.5
 }
 
 .rightColumn {
@@ -74,7 +71,6 @@
     gap: 32px;
 }
 
-<<<<<<< HEAD
 /* ─── Communication Performance Panel ─────────────────────────────── */
 .commCard {
     padding: 28px 32px;
@@ -198,9 +194,6 @@
     .commGrid { grid-template-columns: repeat(2, 1fr); }
     .commScoreRow { grid-column: span 2; }
 }
-
-=======
->>>>>>> origin/v0.5
 .actionCard {
     padding: 32px;
     border-radius: var(--radius-lg);

@@ -315,7 +315,6 @@
     line-height: 1.6;
 }
 
-<<<<<<< HEAD
 /* AI Answer Enhancement Styles */
 .enhancedSection {
     margin: 48px 0;
@@ -446,9 +445,6 @@
     background: var(--primary-orange);
     box-shadow: 0 0 8px var(--primary-orange);
 }
-
-=======
->>>>>>> origin/v0.5
 @media (max-width: 900px) {
     .heroSection {
         flex-direction: column;
@@ -463,11 +459,7 @@
     .heroInfo h1 {
         font-size: 32px;
     }
-<<<<<<< HEAD
-
     .container {
         padding: 40px 16px;
     }
-=======
->>>>>>> origin/v0.5
 }

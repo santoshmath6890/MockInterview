@@ -23,7 +23,6 @@ export const authOptions = {
             async authorize(credentials) {
                 if (!credentials?.email) return null;
 
-<<<<<<< HEAD
                 try {
                     // Try to find or create the mock user in the real DB
                     let user = await prisma.user.findUnique({
@@ -49,23 +48,6 @@ export const authOptions = {
                         email: credentials.email 
                     };
                 }
-=======
-                // For development: Find or create the mock user in the real DB
-                let user = await prisma.user.findUnique({
-                    where: { email: credentials.email }
-                });
-
-                if (!user) {
-                    user = await prisma.user.create({
-                        data: {
-                            email: credentials.email,
-                            name: "Mock Candidate",
-                        }
-                    });
-                }
-
-                return { id: user.id, name: user.name, email: user.email };
->>>>>>> origin/v0.5
             }
         })
     ],

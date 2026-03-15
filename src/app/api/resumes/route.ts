@@ -12,7 +12,7 @@ export async function GET() {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
         }
 
-        const resumes = await prisma.resume.findMany({
+        const resumes = await (prisma as any).resume.findMany({
             where: { userId: session.user.id },
             orderBy: { createdAt: "desc" }
         });
@@ -38,7 +38,7 @@ export async function POST(req: Request) {
 
         console.log("Uploading resume for user:", session.user.id, fileName);
 
-        const resumeCount = await prisma.resume.count({
+        const resumeCount = await (prisma as any).resume.count({
             where: { userId: session.user.id }
         });
 
@@ -46,7 +46,7 @@ export async function POST(req: Request) {
             return NextResponse.json({ error: "Exceeded limit of 3 resumes" }, { status: 400 });
         }
 
-        const resume = await prisma.resume.create({
+        const resume = await (prisma as any).resume.create({
             data: {
                 userId: session.user.id,
                 fileName,
@@ -73,11 +73,11 @@ export async function PATCH(req: Request) {
 
     // Transaction to unset existing primary and set new one
     await prisma.$transaction([
-        prisma.resume.updateMany({
+        (prisma as any).resume.updateMany({
             where: { userId: session.user.id },
             data: { isPrimary: false }
         }),
-        prisma.resume.update({
+        (prisma as any).resume.update({
             where: { id, userId: session.user.id },
             data: { isPrimary: true }
         })
@@ -96,7 +96,7 @@ export async function DELETE(req: Request) {
 
     if (!id) return NextResponse.json({ error: "ID required" }, { status: 400 });
 
-    await prisma.resume.delete({
+    await (prisma as any).resume.delete({
         where: { id, userId: session.user.id }
     });
 

@@ -51,7 +51,6 @@
     line-height: 1.6;
 }
 
-<<<<<<< HEAD
 .errorAlert {
     background: rgba(255, 77, 77, 0.1);
     border: 1px solid #ff4d4d;
@@ -62,9 +61,6 @@
     font-size: 14px;
     text-align: center;
 }
-
-=======
->>>>>>> origin/v0.5
 .content {
     display: flex;
     flex-direction: column;

@@ -14,7 +14,6 @@ import {
 import styles from "./Interviews.module.css";
 import { redirect } from "next/navigation";
 
-<<<<<<< HEAD
 async function getInterviews(userId: string | undefined) {
     if (!userId) return [];
     try {
@@ -26,13 +25,6 @@ async function getInterviews(userId: string | undefined) {
         console.error("Failed to fetch interviews:", e);
         return [];
     }
-=======
-async function getInterviews(userId: string) {
-    return await prisma.interview.findMany({
-        where: { userId },
-        orderBy: { createdAt: "desc" }
-    });
->>>>>>> origin/v0.5
 }
 
 export default async function InterviewsPage() {

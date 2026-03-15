@@ -20,12 +20,9 @@ interface Resume {
 const StartSession = () => {
     const router = useRouter();
     const [selectedRole, setSelectedRole] = useState<RoleKey>('SWE');
-<<<<<<< HEAD
     const [selectedLevel, setSelectedLevel] = useState<string>('Senior');
     const [selectedCompany, setSelectedCompany] = useState<string>('');
     const [selectedDifficulty, setSelectedDifficulty] = useState<string>('Moderate');
-=======
->>>>>>> origin/v0.5
     const [resumes, setResumes] = useState<Resume[]>([]);
     const [activeResumeId, setActiveResumeId] = useState<string>('');
     const [isLoading, setIsLoading] = useState(true);
@@ -126,13 +123,10 @@ const StartSession = () => {
     const handleLaunch = () => {
         // Persist to session storage so the room can access it
         sessionStorage.setItem('interview_role', selectedRole);
-<<<<<<< HEAD
         sessionStorage.setItem('interview_level', selectedLevel);
         sessionStorage.setItem('interview_company', selectedCompany);
         sessionStorage.setItem('interview_difficulty', selectedDifficulty);
         
-=======
->>>>>>> origin/v0.5
         const activeResume = resumes.find(r => r.id === activeResumeId);
         if (activeResume) {
             sessionStorage.setItem('active_resume_name', activeResume.fileName);
@@ -166,7 +160,6 @@ const StartSession = () => {
                             </div>
                             <div className={styles.levels}>
                                 {role.levels.map((level, lIdx) => (
-<<<<<<< HEAD
                                     <button 
                                         key={lIdx} 
                                         className={`${styles.levelBtn} ${selectedLevel === level ? styles.activeLevel : ''}`}
@@ -177,9 +170,6 @@ const StartSession = () => {
                                     >
                                         {level}
                                     </button>
-=======
-                                    <button key={lIdx} className={styles.levelBtn}>{level}</button>
->>>>>>> origin/v0.5
                                 ))}
                             </div>
                         </div>
@@ -187,7 +177,6 @@ const StartSession = () => {
                 ))}
             </section>
 
-<<<<<<< HEAD
             <section className={styles.advancedOptions}>
                 <div className={`${styles.optionGroup} glass animate-fade-in`}>
                     <h3 className="gradient-text">Target Company (Optional)</h3>
@@ -220,8 +209,6 @@ const StartSession = () => {
                 </div>
             </section>
 
-=======
->>>>>>> origin/v0.5
             <section className={styles.resumeSection}>
                 <div className={`${styles.uploadCard} glass animate-fade-in`}>
                     <div className={styles.uploadTop}>

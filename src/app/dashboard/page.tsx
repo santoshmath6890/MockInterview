@@ -6,7 +6,6 @@ import { prisma } from "@/lib/db";
 import styles from './Dashboard.module.css';
 import Analytics from '@/components/Analytics/Analytics';
 import { GamificationService } from '@/application/services/GamificationService';
-<<<<<<< HEAD
 import { AnalyticsService } from '@/application/services/AnalyticsService';
 import { redirect } from 'next/navigation';
 import ResumeWidget from '@/components/Dashboard/ResumeWidget';
@@ -48,11 +47,11 @@ async function getDashboardData(userId: string | undefined) {
             });
 
             if (messages.length > 0) {
-                const avgPace = messages.filter(m => m.speechPace).reduce((a, m) => a + (m.speechPace || 0), 0) / (messages.filter(m => m.speechPace).length || 1);
-                const avgEye = messages.filter(m => m.eyeContactScore).reduce((a, m) => a + (m.eyeContactScore || 0), 0) / (messages.filter(m => m.eyeContactScore).length || 1);
-                const fillerTotal = messages.reduce((a, m) => a + (m.fillerWords || 0), 0);
-                const tones = messages.map(m => m.voiceTone).filter(Boolean);
-                const toneMode = tones.length ? tones.sort((a, b) => tones.filter(v => v === a).length - tones.filter(v => v === b).length).pop() : 'Professional';
+                const avgPace = messages.filter((m: any) => m.speechPace).reduce((a: number, m: any) => a + (m.speechPace || 0), 0) / (messages.filter((m: any) => m.speechPace).length || 1);
+                const avgEye = messages.filter((m: any) => m.eyeContactScore).reduce((a: number, m: any) => a + (m.eyeContactScore || 0), 0) / (messages.filter((m: any) => m.eyeContactScore).length || 1);
+                const fillerTotal = messages.reduce((a: number, m: any) => a + (m.fillerWords || 0), 0);
+                const tones = messages.map((m: any) => m.voiceTone).filter(Boolean);
+                const toneMode = tones.length ? tones.sort((a: any, b: any) => tones.filter((v: any) => v === a).length - tones.filter((v: any) => v === b).length).pop() : 'Professional';
 
                 commMetrics = {
                     speechPace: Math.round(avgPace) || 0,
@@ -74,35 +73,10 @@ async function getDashboardData(userId: string | undefined) {
             interviewCount: 0, formattedTrends: [], summary: "Error loading data.", skills: undefined, commMetrics: null
         };
     }
-=======
-import { redirect } from 'next/navigation';
-import { Calendar, Award, BarChart3, Clock } from 'lucide-react';
-
-async function getDashboardData(userId: string) {
-    const user = await prisma.user.findUnique({
-        where: { id: userId },
-        include: {
-            interviews: {
-                orderBy: { createdAt: 'desc' },
-                take: 5
-            }
-        }
-    });
-
-    const interviewCount = await prisma.interview.count({
-        where: { userId }
-    });
-
-    return {
-        user,
-        interviewCount
-    };
->>>>>>> origin/v0.5
 }
 
 const Dashboard = async () => {
     const session = await getServerSession(authOptions as any) as any;
-<<<<<<< HEAD
     if (!session?.user) redirect("/auth/signin");
 
     const { user, interviewCount, formattedTrends, summary, skills, commMetrics } = await getDashboardData(session.user.id);
@@ -112,38 +86,14 @@ const Dashboard = async () => {
         { label: 'Interviews Done', value: interviewCount.toString(), trend: interviewCount > 0 ? 'Active' : 'Get Started' },
         { label: 'Overall Readiness', value: `${user?.readinessScore?.toFixed(0) || 0}%`, trend: 'Target: 90%' },
         { label: '🔥 Streak', value: `${user?.streakCount || 0} Days`, trend: 'Keep going!' },
-        { label: 'Latest Score', value: user?.interviews[0]?.overallScore?.toFixed(1) || 'N/A', trend: 'Latest session' },
-=======
-
-    if (!session?.user) {
-        redirect("/auth/signin");
-    }
-
-    const { user, interviewCount } = await getDashboardData(session.user.id);
-    const progress = GamificationService.getProgress(); // Still used for badges for now
-
-    const stats = [
-        { label: 'Interviews Completed', value: interviewCount.toString(), trend: '+2 this week' },
-        { label: 'Overall Performance', value: user?.readinessScore?.toFixed(1) || '0.0', trend: '+5%' },
-        { label: '🔥 Current Streak', value: `${user?.streakCount || 0} Days`, trend: 'Go for 7!' },
-        { label: 'Readiness Score', value: `${user?.readinessScore?.toFixed(0) || 0}%`, trend: 'Improving' },
->>>>>>> origin/v0.5
     ];
 
     return (
         <div className={styles.container}>
             <header className={styles.header}>
                 <h1 className="animate-fade-in">Welcome back, {session.user.name || 'Candidate'}! 🚀</h1>
-<<<<<<< HEAD
                 <p className={styles.subtitle}>Your AI-powered interview command centre.</p>
             </header>
-
-            {/* Stats Row */}
-=======
-                <p className={styles.subtitle}>Track your progress and prep for your next big role.</p>
-            </header>
-
->>>>>>> origin/v0.5
             <section className={styles.statsGrid}>
                 {stats.map((stat, idx) => (
                     <div key={idx} className={`${styles.statCard} glass animate-fade-in`}>
@@ -154,7 +104,6 @@ const Dashboard = async () => {
                 ))}
             </section>
 
-<<<<<<< HEAD
             {/* Main Dashboard Grid */}
             <section className={styles.mainGrid}>
                 {/* LEFT: Charts + Communication */}
@@ -221,12 +170,6 @@ const Dashboard = async () => {
                     </div>
 
                     {/* Achievements */}
-=======
-            <section className={styles.mainGrid}>
-                <div className={styles.leftColumn}>
-                    <Analytics />
-
->>>>>>> origin/v0.5
                     <div className={`${styles.milestones} glass animate-fade-in`}>
                         <h3 className="gradient-text">Recent Achievements 🏆</h3>
                         <div className={styles.badgeGrid}>
@@ -243,24 +186,15 @@ const Dashboard = async () => {
                     </div>
                 </div>
 
-<<<<<<< HEAD
-                {/* RIGHT: Action Card + History + Resume + Practice */}
                 <div className={styles.rightColumn}>
                     <div className={`${styles.actionCard} glass shadow-premium`}>
                         <h2>Ready for another round?</h2>
                         <p>Simulate a real interview with adaptive AI and get multimodal feedback.</p>
-=======
-                <div className={styles.rightColumn}>
-                    <div className={`${styles.actionCard} glass shadow-premium`}>
-                        <h2>Ready for another round?</h2>
-                        <p>Polish your skills with a simulated interview session.</p>
->>>>>>> origin/v0.5
                         <Link href="/interviews/start">
                             <button className="premium-btn" style={{ marginTop: '16px' }}>Start Mock Interview</button>
                         </Link>
                     </div>
 
-<<<<<<< HEAD
                     {/* RESUME WIDGET */}
                     <ResumeWidget />
 
@@ -271,24 +205,13 @@ const Dashboard = async () => {
                     <div className={`${styles.historyCard} glass`}>
                         <div className={styles.historyHeader}>
                             <h3>Interview History</h3>
-=======
-                    <div className={`${styles.historyCard} glass`}>
-                        <div className={styles.historyHeader}>
-                            <h3>Recent History</h3>
->>>>>>> origin/v0.5
                             <Link href="/interviews" className={styles.viewAll}>View All</Link>
                         </div>
                         <div className={styles.historyList}>
                             {user?.interviews.length === 0 ? (
-<<<<<<< HEAD
                                 <p className={styles.emptyText}>No interviews yet. Take your first one to see history!</p>
                             ) : (
                                 user?.interviews.slice(0, 5).map((interview: any) => (
-=======
-                                <p className={styles.emptyText}>No interviews yet.</p>
-                            ) : (
-                                user?.interviews.map((interview) => (
->>>>>>> origin/v0.5
                                     <Link href={`/interviews/report/${interview.id}`} key={interview.id} className={styles.historyItem}>
                                         <div className={styles.historyInfo}>
                                             <span className={styles.historyRole}>{interview.role}</span>
@@ -297,11 +220,7 @@ const Dashboard = async () => {
                                             </span>
                                         </div>
                                         <div className={styles.historyScore}>
-<<<<<<< HEAD
                                             <span className={styles.scoreVal}>{interview.overallScore?.toFixed(1) || '0.0'}</span>
-=======
-                                            <span className={styles.scoreVal}>{interview.overallScore?.toFixed(1)}</span>
->>>>>>> origin/v0.5
                                             <span className={styles.scoreMax}>/10</span>
                                         </div>
                                     </Link>
