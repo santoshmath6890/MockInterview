@@ -87,6 +87,7 @@
     color: white;
 }
 
+<<<<<<< HEAD
 .activeLevel {
     background: var(--primary-blue) !important;
     color: white !important;
@@ -175,6 +176,11 @@
 .resumeSection {
     margin-top: 48px;
     max-width: 1000px;
+=======
+.resumeSection {
+    margin-top: 48px;
+    max-width: 800px;
+>>>>>>> origin/v0.5
     margin-left: auto;
     margin-right: auto;
 }

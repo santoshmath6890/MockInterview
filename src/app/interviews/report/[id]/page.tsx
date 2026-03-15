@@ -14,6 +14,7 @@ import {
 import styles from "./ReportPage.module.css";
 
 async function getInterview(id: string) {
+<<<<<<< HEAD
     try {
         return await prisma.interview.findUnique({
             where: { id },
@@ -23,6 +24,12 @@ async function getInterview(id: string) {
         console.error("Failed to fetch interview report:", e);
         return null;
     }
+=======
+    return await prisma.interview.findUnique({
+        where: { id },
+        include: { messages: { orderBy: { timestamp: "asc" } } }
+    });
+>>>>>>> origin/v0.5
 }
 
 export default async function ReportPage({ params }: { params: { id: string } }) {
@@ -136,14 +143,21 @@ export default async function ReportPage({ params }: { params: { id: string } })
                     <div className={styles.recommendations}>
                         <h4>Key Improvements:</h4>
                         <ul>
+<<<<<<< HEAD
                             {(interview as any).improvementPlan.split('\n').map((item: string, idx: number) => (
                                 <li key={idx}><CheckCircle2 size={16} /> {item.replace(/^\d+\.\s*/, '')}</li>
                             ))}
+=======
+                            <li><CheckCircle2 size={16} /> Use more specific metrics (%, hours, $) to quantify results.</li>
+                            <li><CheckCircle2 size={16} /> Elaborate more on the technical "Action" taken.</li>
+                            <li><CheckCircle2 size={16} /> Maintain strong eye contact (if on video).</li>
+>>>>>>> origin/v0.5
                         </ul>
                     </div>
                 </section>
             </div>
 
+<<<<<<< HEAD
             <section className={`${styles.card} ${styles.enhancedSection} glass`}>
                 <div className={styles.sectionHeader}>
                     <h3><Zap size={20} color="var(--primary-orange)" /> AI Answer Enhancement</h3>
@@ -192,6 +206,8 @@ export default async function ReportPage({ params }: { params: { id: string } })
                 </div>
             </section>
 
+=======
+>>>>>>> origin/v0.5
             <section className={`${styles.card} ${styles.transcriptSection} glass`}>
                 <h3>Session Transcript</h3>
                 <div className={styles.transcriptList}>

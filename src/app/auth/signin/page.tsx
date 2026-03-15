@@ -9,16 +9,22 @@ const SignInPage = () => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [loading, setLoading] = useState<string | null>(null);
+<<<<<<< HEAD
     const [error, setError] = useState<string | null>(null);
 
     const handleGoogleSignIn = () => {
         setError(null);
+=======
+
+    const handleGoogleSignIn = () => {
+>>>>>>> origin/v0.5
         setLoading('google');
         signIn('google', { callbackUrl: '/dashboard' });
     };
 
     const handleCredentialsSignIn = async (e: React.FormEvent) => {
         e.preventDefault();
+<<<<<<< HEAD
         setError(null);
         setLoading('credentials');
         const result = await signIn('credentials', {
@@ -34,6 +40,15 @@ const SignInPage = () => {
         } else if (result?.url) {
             window.location.href = result.url;
         }
+=======
+        setLoading('credentials');
+        await signIn('credentials', {
+            email,
+            password,
+            callbackUrl: '/dashboard',
+        });
+        setLoading(null);
+>>>>>>> origin/v0.5
     };
 
     return (
@@ -44,12 +59,15 @@ const SignInPage = () => {
                     <p>Level up your career with AI-powered mock interviews</p>
                 </div>
 
+<<<<<<< HEAD
                 {error && (
                     <div className={styles.errorAlert}>
                         {error}
                     </div>
                 )}
 
+=======
+>>>>>>> origin/v0.5
                 <div className={styles.content}>
                     <button
                         onClick={handleGoogleSignIn}
