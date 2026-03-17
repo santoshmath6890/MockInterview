@@ -3,8 +3,8 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
-  url      = "file:./dev.db"
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
 }
 
 model Account {
@@ -44,7 +44,7 @@ model User {
   streakCount   Int?      @default(0)
   lastActive    DateTime?
   resumeContent String?
-  skills        String?   // SQLite doesn't support String[]
+  skills        String[]
   targetRole    String?
   accounts      Account[]
   sessions      Session[]
@@ -66,42 +66,40 @@ model Resume {
 }
 
 model Interview {
-  id              String    @id @default(cuid())
-  userId          String
-  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  role            String
-  industry        String?
-  type            String?   // hr, technical, behavioral, etc.
-  difficulty      String
-  overallScore    Float?
+  id                 String    @id @default(cuid())
+  userId             String
+  user               User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role               String
+  industry           String?
+  type               String?
+  difficulty         String
+  overallScore       Float?
   communicationScore Float?
-  technicalScore Float?
-  confidenceScore Float?
+  technicalScore     Float?
+  confidenceScore    Float?
   behavioralFitScore Float?
   problemSolvingScore Float?
-  feedback        String?
-  evaluationData  String?   // JSON as String for SQLite
-  strengths       String?   // String[] as String for SQLite
-  weaknesses      String?   // String[] as String for SQLite
-  improvementPlan String?
-  createdAt       DateTime  @default(now())
-  messages        Message[]
+  feedback           String?
+  evaluationData     Json?
+  strengths          String[]
+  weaknesses         String[]
+  improvementPlan    String?
+  createdAt          DateTime  @default(now())
+  messages           Message[]
 }
 
 model Message {
-  id          String   @id @default(cuid())
-  interviewId String
-  interview   Interview @relation(fields: [interviewId], references: [id], onDelete: Cascade)
-  role        String
-  content     String
-  timestamp   DateTime @default(now())
-  
-  // Multimodal Analytics
-  voiceTone   String?
-  speechPace  Float?    // words per minute
-  fillerWords Int?
+  id              String    @id @default(cuid())
+  interviewId     String
+  interview       Interview @relation(fields: [interviewId], references: [id], onDelete: Cascade)
+  role            String
+  content         String
+  timestamp       DateTime  @default(now())
+  voiceTone       String?
+  speechPace      Float?
+  fillerWords     Int?
   eyeContactScore Float?
-  sentiment   String?
+  sentiment       String?
   nervousnessLevel Float?
 }
 
