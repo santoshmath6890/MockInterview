@@ -391,7 +391,13 @@ export default function Home() {
       <footer className={styles.footer}>
         <div className={styles.footerTop}>
           <div className={styles.footerBrand}>
-            <Image src="/brand/logo.png" alt="InterviewMock.ai" width={40} height={40} style={{ borderRadius: 8 }} />
+            <Image 
+              src="/brand/logo.png" 
+              alt="InterviewMock.ai" 
+              width={180} 
+              height={50} 
+              style={{ borderRadius: 8, height: '40px', width: 'auto' }} 
+            />
             <span>InterviewMock.ai</span>
           </div>
           <div className={styles.footerLinks}>

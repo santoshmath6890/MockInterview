@@ -34,8 +34,8 @@ export async function POST(req: Request) {
                 problemSolvingScore: evaluation.problemSolvingScore,
                 feedback: evaluation.feedbackReport,
                 evaluationData: evaluation as any,
-                strengths: evaluation.strengths.join("; "),
-                weaknesses: evaluation.weaknesses.join("; "),
+                strengths: evaluation.strengths,
+                weaknesses: evaluation.weaknesses,
                 improvementPlan: evaluation.improvementPlan,
                 messages: {
                     create: messages.map((m: any) => ({

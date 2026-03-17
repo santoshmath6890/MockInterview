@@ -7,6 +7,10 @@
     z-index: 1000;
     display: flex;
     align-items: center;
+    background: rgba(5, 5, 5, 0.85);
+    /* Dark background to make logo readable */
+    backdrop-filter: blur(12px);
+    /* Blur effect for glassmorphism */
     border-bottom: 1px solid var(--glass-border);
 }
 
@@ -23,6 +27,7 @@
 .logo {
     display: flex;
     align-items: center;
+    width: 100px;
 }
 
 .logoLink {

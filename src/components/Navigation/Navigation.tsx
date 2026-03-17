@@ -5,11 +5,18 @@ import Link from 'next/link';
 import { useSession, signOut, signIn } from 'next-auth/react';
 import { LogOut, User, LogIn, Menu, X, ChevronDown } from 'lucide-react';
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 import styles from './Navigation.module.css';
 
 const Navigation = () => {
     const { data: session, status } = useSession();
     const [mobileOpen, setMobileOpen] = useState(false);
+    const pathname = usePathname();
+
+    // Hide global navigation on the dashboard to allow for a dedicated sidebar
+    if (pathname?.startsWith('/dashboard')) {
+        return null;
+    }
 
     return (
         <nav className={styles.nav}>
@@ -19,11 +26,10 @@ const Navigation = () => {
                     <Image
                         src="/brand/logo.png"
                         alt="InterviewMock.ai Logo"
-                        width={40}
-                        height={40}
-                        style={{ height: '40px', width: 'auto', borderRadius: '10px' }}
+                        width={280}
+                        height={90}
+                        style={{ height: '70px', width: 'auto', borderRadius: '10px' }}
                     />
-                    <span className={styles.logoText}>InterviewMock.ai</span>
                 </Link>
 
                 {/* Desktop Nav Links */}
