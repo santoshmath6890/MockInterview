@@ -20,7 +20,7 @@ const quickAccessItems = [
         title: 'Coding Mode',
         description: 'DSA & Algorithms',
         icon: <Cpu size={20} />,
-        href: '/interviews/room?mode=coding',
+        href: '/practice',
         color: '#a855f7',
         bg: 'rgba(168, 85, 247, 0.15)',
         badge: 'Live'

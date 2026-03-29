@@ -259,12 +259,31 @@
 
 .codingLayout {
     flex: 2 !important;
+    height: calc(100vh - 120px);
+    overflow: hidden;
+    padding: 0 !important;
+    border-radius: 16px;
+    background: rgba(15, 23, 42, 0.4) !important;
+}
+
+.codingWorkspace {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
 }
 
 .editorWrapper {
-    width: 100%;
+    flex: 1.2;
     height: 100%;
     min-height: 400px;
+}
+
+.insightsWrapper {
+    flex: 0.8;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.1);
+    border-left: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .modeToggle {

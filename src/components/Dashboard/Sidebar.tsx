@@ -14,6 +14,8 @@ import {
     Target, 
     FileSearch,
     Github,
+    Sparkles,
+    Code2,
     LogOut
 } from 'lucide-react';
 import { signOut } from 'next-auth/react';
@@ -87,12 +89,20 @@ const Sidebar: React.FC<SidebarProps> = ({ user }) => {
                 <div className={styles.navSection}>
                     <h4 className={styles.sectionHeader}>TOOLS</h4>
                     <Link href="/resume" className={`${styles.navItem} ${isActive('/resume') ? styles.active : ''}`}>
-                        <FileSearch size={18} />
-                        <span>Resume ATS</span>
+                        <Sparkles size={18} />
+                        <span>Resume Assistant</span>
                     </Link>
                     <Link href="/projects" className={`${styles.navItem} ${isActive('/projects') ? styles.active : ''}`}>
                         <Github size={18} />
                         <span>GitHub Connect</span>
+                    </Link>
+                </div>
+
+                <div className={styles.navSection}>
+                    <h4 className={styles.sectionHeader}>PRACTICE</h4>
+                    <Link href="/practice" className={`${styles.navItem} ${isActive('/practice') ? styles.active : ''}`}>
+                        <Code2 size={18} />
+                        <span>Coding Practice</span>
                     </Link>
                 </div>
             </div>

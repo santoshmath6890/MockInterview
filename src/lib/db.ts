@@ -2,13 +2,8 @@ import { PrismaClient } from '@prisma/client'
 
 const globalForPrisma = global as unknown as { prisma: PrismaClient | null }
 
-function createPrismaClient(): PrismaClient | null {
-    try {
-        return new PrismaClient({ log: [] });
-    } catch (e) {
-        console.warn("PrismaClient could not be initialized. Running in no-DB mode.", e);
-        return null;
-    }
+function createPrismaClient(): PrismaClient {
+    return new PrismaClient({ log: [] });
 }
 
 export const prisma: PrismaClient = (

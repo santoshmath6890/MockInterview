@@ -79,6 +79,7 @@ const SignInPage = () => {
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
                                     required
+                                    autoComplete="email"
                                 />
                             </div>
                         </div>
@@ -94,6 +95,7 @@ const SignInPage = () => {
                                     value={password}
                                     onChange={(e) => setPassword(e.target.value)}
                                     required
+                                    autoComplete="current-password"
                                 />
                             </div>
                         </div>
@@ -112,11 +114,20 @@ const SignInPage = () => {
                                 </>
                             )}
                         </button>
-                    </form>
-                </div>
 
-                <div className={styles.footer}>
-                    <p>Don't have an account? <a href="#">Request Access</a></p>
+                        <div className={styles.secondaryAction}>
+                            <div className={styles.actionDivider}>
+                                <span>or</span>
+                            </div>
+                            <button 
+                                type="button"
+                                onClick={() => window.location.href = '/auth/signup'}
+                                className={styles.ghostBtn}
+                            >
+                                Create a new account
+                            </button>
+                        </div>
+                    </form>
                 </div>
             </div>
 

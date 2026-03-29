@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import "../styles/globals.css";
 import Navigation from "@/components/Navigation/Navigation";
+import AICareerCoach from "@/components/AI/AICareerCoach";
 
 export const metadata: Metadata = {
-  title: "InterviewMock.ai | Ace Your Interviews",
-  description: "AI-powered mock interview platform for developers, PMs, and designers.",
+// ...
 };
 
 import { Providers } from "@/components/Providers";
@@ -24,6 +24,7 @@ export default function RootLayout({
       <body style={{ paddingTop: '72px' }}>
         <Providers>
           <Navigation />
+          <AICareerCoach />
           <main>{children}</main>
         </Providers>
       </body>

@@ -40,7 +40,7 @@ async function getDashboardData(userId: string | undefined) {
 
     try {
         // Skip DB entirely for mock / E2E test users
-        if (userId.startsWith("e2e-mock") || userId === "fallback-user-id") {
+        if (userId.startsWith("e2e-mock") || userId === "fallback-user-id" || userId.startsWith("mock-dev")) {
             return { ...fallbackData, user: { ...fallbackData.user, id: userId, name: "Mock Candidate" }, summary: "Welcome! Start a session to see your stats." };
         }
 
@@ -171,6 +171,7 @@ import UsagePane from '@/components/Dashboard/UsagePane';
 import RecentActivity from '@/components/Dashboard/RecentActivity';
 import ImprovementRoadmap from '@/components/Dashboard/ImprovementRoadmap';
 import SkillRadar from '@/components/Dashboard/SkillRadar';
+import ProgressEngine from '@/components/Dashboard/ProgressEngine';
 
 export default async function Dashboard() {
     try {
@@ -199,6 +200,10 @@ export default async function Dashboard() {
                         practiceTime={`${(interviewCount * 45) + ((counts?.quizzes || 0) * 15)}m`} 
                         counts={counts}
                     />
+
+                    <div className={styles.progressWrapper}>
+                        <ProgressEngine />
+                    </div>
                     
                     <div className={styles.bottomSection}>
                         <div className={styles.leftCol}>

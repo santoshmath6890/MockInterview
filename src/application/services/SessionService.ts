@@ -15,11 +15,15 @@ export interface Message {
 
 export interface SessionState {
     role: RoleKey;
-    level: "Junior" | "Senior" | "Lead";
+    roleDisplay?: string;
+    level: string;
     industry?: string;
     type?: string;
     company?: string;
     difficulty?: string;
+    mode?: string;
+    numQuestions: number;
+    skills: string[];
     messages: Message[];
     isTyping: boolean;
     score: number;
@@ -33,21 +37,29 @@ export class SessionService {
 
     constructor(
         role: RoleKey, 
-        level: SessionState["level"], 
+        level: string, 
         resumeText?: string, 
         industry?: string, 
         type?: string,
         company?: string,
-        difficulty?: string
+        difficulty?: string,
+        mode?: string,
+        numQuestions: number = 10,
+        skills: string[] = [],
+        roleDisplay?: string
     ) {
         this.resumeText = resumeText;
         this.state = {
             role,
+            roleDisplay,
             level,
             industry,
             type,
             company,
             difficulty,
+            mode,
+            numQuestions,
+            skills,
             messages: [
                 {
                     role: "ai",
@@ -69,7 +81,9 @@ export class SessionService {
     public async addUserMessage(
         content: string, 
         durationSeconds: number = 20, 
-        videoLandmarks?: any
+        videoLandmarks?: any,
+        isCodingMode: boolean = false,
+        isDesignMode: boolean = false
     ): Promise<SessionState> {
         // Run Real-time Multimodal Analysis
         const voice = SpeechAnalysisService.analyzeSpeech(content, durationSeconds);
@@ -93,14 +107,20 @@ export class SessionService {
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
                     role: this.state.role,
+                    roleDisplay: this.state.roleDisplay,
                     level: this.state.level,
                     industry: this.state.industry,
                     type: this.state.type,
                     company: this.state.company,
                     difficulty: this.state.difficulty,
+                    mode: this.state.mode,
+                    numQuestions: this.state.numQuestions,
+                    skills: this.state.skills,
                     messages: this.state.messages,
                     resumeText: this.resumeText,
-                    lastAnswerScore: voice.clarity // Use speech clarity as a proxy for answer quality
+                    lastAnswerScore: voice.clarity,
+                    isCodingMode,
+                    isDesignMode
                 }),
             });
 

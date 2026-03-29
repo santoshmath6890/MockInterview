@@ -27,7 +27,6 @@
 .logo {
     display: flex;
     align-items: center;
-    width: 100px;
 }
 
 .logoLink {
@@ -94,8 +93,45 @@
     color: var(--text-primary);
 }
 
-.signOutBtn,
+.authArea {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
 .signInBtn {
+    background: transparent;
+    color: var(--text-primary);
+    padding: 8px 20px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.startFreeBtn {
+    background: var(--primary-blue);
+    color: white;
+    padding: 8px 20px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: all 0.2s;
+    border: none;
+    cursor: pointer;
+}
+
+.signInBtn:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.startFreeBtn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 102, 255, 0.3);
+}
+
+.signOutBtn {
     background: none;
     border: none;
     color: var(--text-secondary);
@@ -108,21 +144,9 @@
     border-radius: 50%;
 }
 
-.signInBtn {
-    background: var(--primary-blue);
-    color: white;
-    padding: 8px 16px;
-    border-radius: 20px;
-}
-
 .signOutBtn:hover {
     color: #ff4d4d;
     background: rgba(255, 77, 77, 0.1);
-}
-
-.signInBtn:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(0, 102, 255, 0.3);
 }
 
 @media (max-width: 768px) {

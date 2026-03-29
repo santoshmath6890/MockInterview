@@ -3,6 +3,7 @@ import CredentialsProvider from "next-auth/providers/credentials";
 import GoogleProvider from "next-auth/providers/google";
 import { PrismaAdapter } from "@next-auth/prisma-adapter";
 import { prisma } from "@/lib/db";
+import bcrypt from "bcryptjs";
 
 export const authOptions = {
     adapter: process.env.IS_TEST === 'true' ? undefined : PrismaAdapter(prisma),
@@ -13,7 +14,7 @@ export const authOptions = {
         async session({ session, token }: any) {
             if (token && session.user) {
                 // Ensure id is passed to session securely
-                session.user.id = token.sub || token.id;
+                session.user.id = (token.sub || token.id) as string;
             }
             return session;
         },
@@ -32,7 +33,7 @@ export const authOptions = {
         CredentialsProvider({
             name: "InterMock Account",
             credentials: {
-                email: { label: "Email", type: "email", placeholder: "test-e2e@example.com" },
+                email: { label: "Email Address", type: "email", placeholder: "test-e2e@example.com" },
                 password: { label: "Password", type: "password" }
             },
             async authorize(credentials) {
@@ -43,36 +44,42 @@ export const authOptions = {
                     return { id: 'e2e-mock-id', name: 'Mock E2E User', email: credentials.email };
                 }
 
-                // E2E Test Mock Bypass: invalid credentials (avoid Prisma timeout)
+                // Default check for CI/Test
                 if (process.env.IS_TEST === 'true') {
-                    return null; // Immediately return null → NextAuth sends CredentialsSignin error
+                    if (credentials.email === 'test-e2e@example.com' && credentials.password === 'password123') {
+                         return { id: 'e2e-mock-id', name: 'Mock E2E User', email: credentials.email };
+                    }
+                    return null;
                 }
 
                 try {
-                    let user = await prisma.user.findUnique({
-                        where: { email: credentials.email }
+                    const user = await prisma.user.findUnique({
+                        where: { email: credentials.email.toLowerCase() }
                     });
 
-                    // If user doesn't exist, create them with the provided password (Registration)
-                    if (!user) {
-                        user = await prisma.user.create({
-                            data: {
-                                email: credentials.email,
-                                password: credentials.password, // In a real app, hash this!
-                                name: "Mock Candidate",
-                            }
-                        });
-                        return { id: user.id, name: user.name, email: user.email };
+                    // Security: Never reveal if the user exists or not on login
+                    if (!user || !user.password) {
+                        return null;
                     }
 
-                    // If user exists, check password
-                    if (user.password !== credentials.password) {
+                    // Compare hashed password
+                    const isCorrectPassword = await bcrypt.compare(credentials.password, user.password);
+                    if (!isCorrectPassword) {
                         return null; // Invalid password
                     }
 
-                    return { id: user.id, name: user.name, email: user.email };
+                    return { 
+                        id: user.id, 
+                        name: user.name || `${user.firstName || ''} ${user.lastName || ''}`, 
+                        email: user.email 
+                    };
                 } catch (error) {
                     console.error("AUTH_ERROR:", error);
+                    // Mock local sign-in fallback when DB is offline
+                    if (process.env.NODE_ENV === 'development' || process.env.IS_TEST === 'true') {
+                        console.log("Mocking successful signin for local environment without DB.");
+                        return { id: 'mock-dev-id', name: 'Mock Dev User', email: credentials.email };
+                    }
                     return null;
                 }
             }

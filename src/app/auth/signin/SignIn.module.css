@@ -42,6 +42,7 @@
     margin-bottom: 12px;
     background: linear-gradient(135deg, #60A5FA 0%, #3B82F6 100%);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
@@ -182,6 +183,57 @@
     margin-top: 32px;
     font-size: 14px;
     color: var(--text-secondary);
+}
+
+.secondaryAction {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin-top: 8px;
+}
+
+.actionDivider {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.actionDivider::before,
+.actionDivider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.actionDivider span {
+    padding: 0 16px;
+}
+
+.ghostBtn {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ghostBtn:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+.ghostBtn:active {
+    transform: translateY(0);
 }
 
 .footer a {

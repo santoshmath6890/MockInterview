@@ -10,14 +10,21 @@ import {
     Settings, Loader2, BarChart, Eye, Activity, Code, MessageCircle, Lightbulb
 } from 'lucide-react';
 import CodingEditor from '@/components/Interview/CodingEditor';
+import CodingInsights, { Hint } from '@/components/Interview/CodingInsights';
 
 const InterviewRoom = () => {
     const router = useRouter();
     const [role, setRole] = useState<RoleKey>('SWE');
+    const [roleDisplay, setRoleDisplay] = useState<string>('Full Stack Developer');
     const [level, setLevel] = useState<string>('Senior');
     const [company, setCompany] = useState<string>('');
     const [difficulty, setDifficulty] = useState<string>('Moderate');
+    const [type, setType] = useState<string>('Mixed');
+    const [mode, setMode] = useState<string>('Normal');
+    const [numQuestions, setNumQuestions] = useState<number>(10);
+    const [skills, setSkills] = useState<string[]>([]);
     const [resumeText, setResumeText] = useState<string>('');
+    
     const [isVoiceMode, setIsVoiceMode] = useState(false);
     const [isListening, setIsListening] = useState(false);
     const [isFinishing, setIsFinishing] = useState(false);
@@ -25,33 +32,55 @@ const InterviewRoom = () => {
     const [isDesignMode, setIsDesignMode] = useState(false);
     const [isAudioOnly, setIsAudioOnly] = useState(false);
     
-    // Video and Audio Stream State
+    // Coding Specific States
+    const [codingAnalysis, setCodingAnalysis] = useState<any>(null);
+    const [hints, setHints] = useState<Hint[]>([]);
+    const [isInsightsOpen, setIsInsightsOpen] = useState(true);
+    
     const videoRef = useRef<HTMLVideoElement>(null);
     const [streamError, setStreamError] = useState<string | null>(null);
+
+    const searchParams = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
 
     useEffect(() => {
         if (typeof window !== 'undefined') {
             const savedRole = sessionStorage.getItem('interview_role') as RoleKey;
-            if (savedRole && ROLE_PROMPTS[savedRole]) {
-                setRole(savedRole);
-            }
-            const savedLevel = sessionStorage.getItem('interview_level');
-            if (savedLevel) setLevel(savedLevel);
+            if (savedRole && ROLE_PROMPTS[savedRole]) setRole(savedRole);
             
-            const savedCompany = sessionStorage.getItem('interview_company');
-            if (savedCompany) setCompany(savedCompany);
-            
-            const savedDifficulty = sessionStorage.getItem('interview_difficulty');
-            if (savedDifficulty) setDifficulty(savedDifficulty);
+            const savedRoleD = sessionStorage.getItem('interview_role_display');
+            if (savedRoleD) setRoleDisplay(savedRoleD);
 
-            const savedResumeText = sessionStorage.getItem('active_resume_text');
-            if (savedResumeText) {
-                setResumeText(savedResumeText);
-            }
+            const savedL = sessionStorage.getItem('interview_level');
+            if (savedL) setLevel(savedL);
+            
+            const savedC = sessionStorage.getItem('interview_company');
+            if (savedC) setCompany(savedC);
+            
+            const savedD = sessionStorage.getItem('interview_difficulty');
+            if (savedD) setDifficulty(savedD);
+
+            const savedT = sessionStorage.getItem('interview_type');
+            if (savedT) setType(savedT);
+
+            const savedM = sessionStorage.getItem('interview_mode');
+            if (savedM) setMode(savedM);
+
+            const savedN = sessionStorage.getItem('num_questions');
+            if (savedN) setNumQuestions(Number(savedN));
+
+            const savedS = sessionStorage.getItem('skills');
+            if (savedS) setSkills(JSON.parse(savedS));
+
+            const savedR = sessionStorage.getItem('active_resume_text');
+            if (savedR) setResumeText(savedR);
+
+            // Sync with URL mode
+            const urlMode = searchParams?.get('mode');
+            if (urlMode === 'coding') setIsCodingMode(true);
+            if (urlMode === 'design') setIsDesignMode(true);
         }
-    }, []);
+    }, [searchParams]);
 
-    // Setup Camera Stream
     useEffect(() => {
         async function setupCamera() {
             try {
@@ -59,20 +88,17 @@ const InterviewRoom = () => {
                     video: { width: 1280, height: 720 }, 
                     audio: true 
                 });
-                if (videoRef.current) {
-                    videoRef.current.srcObject = stream;
-                }
+                if (videoRef.current) videoRef.current.srcObject = stream;
             } catch (err) {
-                console.error("Camera access error:", err);
-                setStreamError("Please allow camera access for the full multimodal experience.");
+                setStreamError("Please allow camera access.");
             }
         }
         setupCamera();
     }, []);
 
     const sessionService = useMemo(() => 
-        new SessionService(role, level as any, resumeText, 'Tech', 'General', company, difficulty), 
-    [role, level, resumeText, company, difficulty]);
+        new SessionService(role, level, resumeText, 'Tech', type, company, difficulty, mode, numQuestions, skills, roleDisplay), 
+    [role, level, resumeText, type, company, difficulty, mode, numQuestions, skills, roleDisplay]);
 
     const [messages, setMessages] = useState<Message[]>([]);
     const [sessionState, setSessionState] = useState(sessionService.getState());
@@ -138,11 +164,47 @@ const InterviewRoom = () => {
         setIsTyping(true);
         setIsListening(false);
 
-        // Simuluate duration and get AI response
-        const updatedState = await sessionService.addUserMessage(userInput, 15);
+        const updatedState = await sessionService.addUserMessage(userInput, 15, null, isCodingMode, isDesignMode);
         setSessionState(updatedState);
         setMessages(updatedState.messages);
         setIsTyping(false);
+    };
+
+    const handleCodeReview = async (code: string) => {
+        try {
+            const res = await fetch('/api/interview/analysis', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ code, role, level })
+            });
+            if (res.ok) {
+                const data = await res.json();
+                setCodingAnalysis(data.analysis);
+            }
+        } catch (e) {
+            console.error("Analysis failed", e);
+        }
+    };
+
+    const handleGetHint = async (hintLevel: number) => {
+        try {
+            const res = await fetch('/api/interview/hint', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ 
+                    level: hintLevel, 
+                    role, 
+                    currentProblem: messages[messages.length-1].content,
+                    code: "" // Could send current code if needed
+                })
+            });
+            if (res.ok) {
+                const data = await res.json();
+                setHints(prev => [...prev.filter(h => h.level !== hintLevel), { level: hintLevel, title: `Hint ${hintLevel}`, content: data.hint }]);
+            }
+        } catch (e) {
+             console.error("Hint failed", e);
+        }
     };
 
     const handleFinishInterview = async () => {
@@ -152,8 +214,6 @@ const InterviewRoom = () => {
 
         setIsFinishing(true);
         try {
-            const evaluation = await sessionService.endSession();
-            
             const res = await fetch('/api/evaluation', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -165,7 +225,7 @@ const InterviewRoom = () => {
                     industry: 'Tech',
                     type: 'General',
                     company,
-                    difficulty: level // Pass selected level as the primary difficulty descriptor
+                    difficulty: level
                 })
             });
 
@@ -183,7 +243,6 @@ const InterviewRoom = () => {
         }
     };
 
-    // Live Metrics derived from sessionState
     const currentVoice = sessionState.voiceMetrics[sessionState.voiceMetrics.length - 1];
     const currentVideo = sessionState.videoMetrics[sessionState.videoMetrics.length - 1];
 
@@ -201,59 +260,22 @@ const InterviewRoom = () => {
 
             <div className={styles.mainInterface}>
                 <div className={`${styles.aiAvatarSection} glass ${isCodingMode ? styles.codingLayout : ''}`}>
-                    {!isCodingMode ? (
-                        <div className={styles.videoWrapper}>
-                            {!isAudioOnly ? (
-                                <video 
-                                    ref={videoRef} 
-                                    autoPlay 
-                                    muted 
-                                    playsInline 
-                                    className={styles.userVideo} 
-                                />
-                            ) : (
-                                <div className={styles.audioOnlyPlaceholder}>
-                                    <Mic size={48} color="var(--primary-blue)" />
-                                    <p>Audio-Only Mode Active</p>
-                                    <span className={styles.bandwidthTag}>Low Bandwidth Optimized</span>
-                                </div>
-                            )}
-                            <div className={styles.videoOverlay}>
-                                {streamError && <div className={styles.streamError}>{streamError}</div>}
-                                <div className={styles.overlay}>
-                                    <div className={styles.liveIndicator}>LIVE</div>
-                                </div>
+                    <div className={styles.videoWrapper}>
+                        {!isAudioOnly ? (
+                            <video ref={videoRef} autoPlay muted playsInline className={styles.userVideo} />
+                        ) : (
+                            <div className={styles.audioOnlyPlaceholder}>
+                                <Mic size={48} color="var(--primary-blue)" />
+                                <p>Audio-Only Mode Active</p>
                             </div>
+                        )}
+                        <div className={styles.videoOverlay}>
+                            {streamError && <div className={styles.streamError}>{streamError}</div>}
+                            <div className={styles.overlay}><div className={styles.liveIndicator}>LIVE</div></div>
                         </div>
-                    ) : (
-                        <div className={styles.editorWrapper}>
-                            {!isDesignMode ? (
-                                <CodingEditor 
-                                    initialCode="// Write your solution here...\n\nfunction solve() {\n    console.log('Hello Engineering Student!');\n    return true;\n}"
-                                    onRun={(code) => {
-                                        sessionService.addUserMessage(`[Action: Ran Code] \n${code}`, 0);
-                                    }}
-                                />
-                            ) : (
-                                <div className={styles.designCanvas}>
-                                    {/* System Design Whiteboard / Mermaid Editor */}
-                                    <div className={styles.designHeader}>System Design Whiteboard</div>
-                                    <textarea 
-                                        className={styles.designInput}
-                                        placeholder="Define your architecture using Mermaid syntax... (e.g. graph TD; A-->B;)"
-                                        onChange={(e) => {
-                                             // In a real app, this would update a Mermaid preview
-                                        }}
-                                    />
-                                    <div className={styles.designTip}>
-                                        <Lightbulb size={14} /> Tip: Use Mermaid syntax to generate real-time architecture diagrams.
-                                    </div>
-                                </div>
-                            )}
-                        </div>
-                    )}
+                    </div>
                     <div className={styles.interviewerInfo}>
-                        <p className={styles.roleName}>{ROLE_PROMPTS[role].title}</p>
+                        <p className={styles.roleName}>{ROLE_PROMPTS[role]?.title || "Interviewer"}</p>
                         <span className={styles.statusLabel}>
                             {isTyping ? "Interviewer is thinking..." : "Interviewer is listening"}
                         </span>
@@ -284,119 +306,31 @@ const InterviewRoom = () => {
                     </div>
 
                     <div className={styles.inputArea}>
-                        <button
-                            className={`${styles.modeToggle} ${!isCodingMode && !isDesignMode ? styles.activeMode : ''}`}
-                            onClick={() => { setIsCodingMode(false); setIsDesignMode(false); }}
-                            title="Chat Mode"
-                        >
-                            <MessageCircle size={20} />
-                        </button>
-                        <button
-                            className={`${styles.modeToggle} ${isCodingMode && !isDesignMode ? styles.activeMode : ''}`}
-                            onClick={() => { setIsCodingMode(true); setIsDesignMode(false); }}
-                            title="Coding Mode"
-                        >
-                            <Code size={20} />
-                        </button>
-                        <button
-                            className={`${styles.modeToggle} ${isDesignMode ? styles.activeMode : ''}`}
-                            onClick={() => { setIsDesignMode(true); setIsCodingMode(false); }}
-                            title="System Design Mode"
-                        >
-                            <FileText size={20} />
-                        </button>
-
-                        <div className={styles.divider} />
-                        <button
-                            className={`${styles.voiceToggle} ${isVoiceMode ? styles.activeVoice : ''}`}
-                            onClick={() => setIsVoiceMode(!isVoiceMode)}
-                        >
-                            <Volume2 size={20} />
-                        </button>
-
+                        <button className={`${styles.voiceToggle} ${isVoiceMode ? styles.activeVoice : ''}`} onClick={() => setIsVoiceMode(!isVoiceMode)}><Volume2 size={20} /></button>
+                        <button className={`${styles.voiceToggle} ${isVoiceMode ? styles.activeVoice : ''}`} onClick={() => setIsVoiceMode(!isVoiceMode)}><Volume2 size={20} /></button>
                         <div className={styles.textInputWrapper}>
-                            <input
-                                type="text"
-                                placeholder={isListening ? "Listening..." : "Type your response..."}
-                                value={userInput}
-                                onChange={(e) => setUserInput(e.target.value)}
-                                onKeyDown={(e) => e.key === 'Enter' && handleSend()}
-                                disabled={isTyping || isFinishing}
-                            />
-                            {isVoiceMode && (
-                                <button
-                                    className={`${styles.micBtn} ${isListening ? styles.listening : ''}`}
-                                    onClick={() => setIsListening(!isListening)}
-                                >
-                                    <Mic size={18} />
-                                </button>
-                            )}
+                            <input type="text" placeholder={isListening ? "Listening..." : "Type your response..."} value={userInput} onChange={(e) => setUserInput(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && handleSend()} disabled={isTyping || isFinishing} />
+                            {isVoiceMode && <button className={`${styles.micBtn} ${isListening ? styles.listening : ''}`} onClick={() => setIsListening(!isListening)}><Mic size={18} /></button>}
                         </div>
-
-                        <button 
-                            className={`${styles.modeToggle} ${isAudioOnly ? styles.activeMode : ''}`}
-                            onClick={() => setIsAudioOnly(!isAudioOnly)}
-                            title={isAudioOnly ? "Switch to Video" : "Switch to Audio-Only"}
-                        >
-                            {isAudioOnly ? <Video size={18} /> : <Volume2 size={18} />}
-                        </button>
-
-                        <button
-                            className={styles.sendBtn}
-                            onClick={handleSend}
-                            disabled={!userInput.trim() || isTyping || isFinishing}
-                        >
-                            <Send size={20} />
-                        </button>
+                        <button className={`${styles.modeToggle} ${isAudioOnly ? styles.activeMode : ''}`} onClick={() => setIsAudioOnly(!isAudioOnly)}>{isAudioOnly ? <Video size={18} /> : <Volume2 size={18} />}</button>
+                        <button className={styles.sendBtn} onClick={handleSend} disabled={!userInput.trim() || isTyping || isFinishing}><Send size={20} /></button>
                     </div>
                 </div>
             </div>
 
             <div className={`${styles.sidePanel} glass`}>
-                <div className={styles.panelHeader}>
-                    <h3>Real-time Multimodal Metrics</h3>
-                </div>
-
+                <div className={styles.panelHeader}><h3>Real-time Multimodal Metrics</h3></div>
                 <div className={styles.metricGrid}>
-                    <div className={styles.metricCard}>
-                        <div className={styles.metricIcon}><BarChart size={18} /></div>
-                        <div className={styles.metricData}>
-                            <label>Speech Pace</label>
-                            <span>{currentVoice?.pace || 0} WPM</span>
-                        </div>
-                    </div>
-
-                    <div className={styles.metricCard}>
-                        <div className={styles.metricIcon}><Eye size={18} /></div>
-                        <div className={styles.metricData}>
-                            <label>Eye Contact</label>
-                            <span>{currentVideo?.eyeContactScore || 0}%</span>
-                        </div>
-                    </div>
-
-                    <div className={styles.metricCard}>
-                        <div className={styles.metricIcon}><Activity size={18} /></div>
-                        <div className={styles.metricData}>
-                            <label>Tone</label>
-                            <span>{currentVoice?.tone || "Analysing..."}</span>
-                        </div>
-                    </div>
+                    <div className={styles.metricCard}><div className={styles.metricIcon}><BarChart size={18} /></div><div className={styles.metricData}><label>Speech Pace</label><span>{currentVoice?.pace || 0} WPM</span></div></div>
+                    <div className={styles.metricCard}><div className={styles.metricIcon}><Eye size={18} /></div><div className={styles.metricData}><label>Eye Contact</label><span>{currentVideo?.eyeContactScore || 0}%</span></div></div>
+                    <div className={styles.metricCard}><div className={styles.metricIcon}><Activity size={18} /></div><div className={styles.metricData}><label>Tone</label><span>{currentVoice?.tone || "Analysing..."}</span></div></div>
                 </div>
-
                 <div className={styles.statCard}>
-                    <div className={styles.statInfo}>
-                        <span>Overall Confidence</span>
-                        <span className={styles.statValue}>{(sessionState.score * 10).toFixed(0)}%</span>
-                    </div>
-                    <div className={styles.progressBar}>
-                        <div className={styles.progressFill} style={{ width: `${sessionState.score * 10}%` }}></div>
-                    </div>
+                    <div className={styles.statInfo}><span>Overall Confidence</span><span className={styles.statValue}>{(sessionState.score * 10).toFixed(0)}%</span></div>
+                    <div className={styles.progressBar}><div className={styles.progressFill} style={{ width: `${sessionState.score * 10}%` }}></div></div>
                 </div>
-
                 <div className={styles.actions}>
-                    <button className={styles.endBtn} onClick={handleFinishInterview} disabled={isFinishing}>
-                        {isFinishing ? "Generating..." : "Finish Interview"}
-                    </button>
+                    <button className={styles.endBtn} onClick={handleFinishInterview} disabled={isFinishing}>{isFinishing ? "Generating..." : "Finish Interview"}</button>
                 </div>
             </div>
         </div>
