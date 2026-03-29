@@ -56,17 +56,22 @@ async function main() {
 
     // 1. Seed special formal exact questions
     for (const sp of fundamentalProblems) {
+        if (totalSeeded >= 50) break;
         await createProblem(sp.title, sp.cat, sp.diff, sp.desc, ['Coding Practice', 'Fundamental']);
         totalSeeded++;
     }
 
-    // 2. Procedurally generate the rest to meet the 500+ goal based on topic targets
+    // 2. Procedurally generate the rest to meet the 50 goal
     for (const topic of topics) {
+        if (totalSeeded >= 50) break;
+        
         // Calculate how many more we need for this topic
         const currentInTopic = fundamentalProblems.filter(v => v.cat === topic.name).length;
         const required = topic.target - currentInTopic;
 
         for (let i = 0; i < required; i++) {
+            if (totalSeeded >= 50) break;
+            
             const diff = difficulties[Math.floor(Math.random() * difficulties.length)];
             const company = companies[Math.floor(Math.random() * companies.length)];
             
@@ -79,7 +84,7 @@ async function main() {
             );
             totalSeeded++;
             
-            if (totalSeeded % 50 === 0) console.log(`Seeded ${totalSeeded} problems...`);
+            if (totalSeeded % 10 === 0) console.log(`Seeded ${totalSeeded} problems...`);
         }
     }
 
