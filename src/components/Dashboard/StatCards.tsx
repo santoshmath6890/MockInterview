@@ -7,9 +7,19 @@ interface StatCardsProps {
     completed: number;
     avgScore: number | string;
     practiceTime: string;
+    counts: {
+        interviews: number;
+        quizzes: number;
+        assessments: number;
+        resumes: number;
+        analyses: number;
+        completedInterviews: number;
+        completedQuizzes: number;
+        completedAssessments: number;
+    }
 }
 
-const StatCards: React.FC<StatCardsProps> = ({ totalSessions, completed, avgScore, practiceTime }) => {
+const StatCards: React.FC<StatCardsProps> = ({ totalSessions, completed, avgScore, practiceTime, counts }) => {
     return (
         <div className={styles.grid}>
             {/* Total Sessions */}
@@ -23,9 +33,9 @@ const StatCards: React.FC<StatCardsProps> = ({ totalSessions, completed, avgScor
                 <div className={styles.value}>{totalSessions}</div>
                 <div className={styles.subtitle}>All-time practice sessions</div>
                 <div className={styles.footer}>
-                    <span>{totalSessions} Interviews</span>
-                    <span>0 Quizzes</span>
-                    <span>0 Assessments</span>
+                    <span>{counts.interviews} Interviews</span>
+                    <span>{counts.quizzes} Quizzes</span>
+                    <span>{counts.assessments} Assessments</span>
                 </div>
             </div>
 
@@ -40,9 +50,9 @@ const StatCards: React.FC<StatCardsProps> = ({ totalSessions, completed, avgScor
                 <div className={styles.value}>{completed}</div>
                 <div className={styles.subtitle}>Successfully finished</div>
                 <div className={styles.footer}>
-                    <span>{completed} Interviews</span>
-                    <span>0 Quizzes</span>
-                    <span>0 Assessments</span>
+                    <span>{counts.completedInterviews} Interviews</span>
+                    <span>{counts.completedQuizzes} Quizzes</span>
+                    <span>{counts.completedAssessments} Assessments</span>
                 </div>
             </div>
 
@@ -57,8 +67,8 @@ const StatCards: React.FC<StatCardsProps> = ({ totalSessions, completed, avgScor
                 <div className={styles.value}>{avgScore}</div>
                 <div className={styles.subtitle}>Performance average</div>
                 <div className={styles.footer}>
-                    <span>0 Resumes</span>
-                    <span>0 Analyses</span>
+                    <span>{counts.resumes} Resumes</span>
+                    <span>{counts.analyses} Analyses</span>
                 </div>
             </div>
 

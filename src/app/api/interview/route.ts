@@ -2,11 +2,27 @@ import { NextResponse } from "next/server";
 import { ROLE_PROMPTS, RoleKey } from "@/ai/prompts/roles";
 import { HfInference } from "@huggingface/inference";
 
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
+import { prisma } from "@/lib/db";
+
 const hf = new HfInference(process.env.HF_ACCESS_TOKEN);
 
 export async function POST(req: Request) {
     try {
-        const { messages, role, level, industry, type, resumeText, difficulty, company, lastAnswerScore } = await req.json();
+        const session = await getServerSession(authOptions as any) as any;
+        const body = await req.json();
+        let { messages, role, level, industry, type, resumeText, difficulty, company, lastAnswerScore } = body;
+
+        // If no resumeText provided, try to fetch user's primary resume
+        if (!resumeText && session?.user?.id) {
+            const primaryResume = await prisma.resume.findFirst({
+                where: { userId: session.user.id, isPrimary: true }
+            });
+            if (primaryResume) {
+                resumeText = primaryResume.parsedText;
+            }
+        }
 
         if (!process.env.HF_ACCESS_TOKEN) {
             const lastUserMsg = messages[messages.length - 1].content;
@@ -48,16 +64,16 @@ export async function POST(req: Request) {
         ${companyContext}
 
         INSTRUCTIONS:
-        1. Conduct a realistic, professional interview.
+        1. Conduct a realistic, highly technical engineering interview.
         2. Ask ONE question at a time.
-        3. ADAPTIVE DIFFICULTY: If the candidate is doing well, increase the technical depth and complexity. If they struggle, provide supportive hints or shift to foundational concepts.
-        4. Tailor questions based on the candidate's experience and the resume provided below.
-        5. If a resume is provided, analyze it for specific technologies, achievements, and past companies.
-        6. Ask deep follow-up questions based on the candidate's last answer.
-        7. Maintain a consistent, professional, and slightly challenging tone.
-        
-        RESUME CONTEXT:
-        ${resumeText || "No resume provided. Focus on general competency for the role."}
+        3. ADAPTIVE DIFFICULTY: If the candidate is doing well, increase the technical depth (e.g., edge cases, performance trade-offs, internal mechanics). If they struggle, provide supportive hints.
+        4. TAILOR TO PROJECTS: Analyze the resume context below specifically for engineering projects. Ask questions about the architectural choices, challenges faced, and trade-offs made in those specific projects.
+        5. SYSTEM DESIGN & DSA: Occasionally probe into relevant data structures or system design choices related to the candidate's experience.
+        6. Ask deep follow-up questions (e.g., "Why did you choose PostgreSQL over MongoDB for this project?") based on the candidate's last answer.
+        7. Maintain a professional, rigorous, and intellectually stimulating tone.
+
+        RESUME CONTEXT (Engineering Focus):
+        ${resumeText || "No resume provided. Focus on core engineering competencies and algorithmic thinking."}
         
         CURRENT CONVERSATION:
         Focus on the immediate next natural follow-up or a new topic if the previous one is exhausted.

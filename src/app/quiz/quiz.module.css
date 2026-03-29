@@ -1,0 +1,220 @@
+.container {
+    padding: 40px 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    background: transparent; /* Overlay on top of global dark background */
+    min-height: 100vh;
+}
+
+.header {
+    margin-bottom: 32px;
+}
+
+.header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #fff;
+}
+
+.header p {
+    color: #94a3b8;
+    font-size: 15px;
+}
+
+.navSection {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.tabs {
+    display: flex;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 4px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tab {
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.activeTab {
+    background: #fff;
+    color: #000;
+}
+
+.createQuiz {
+    background: #6366f1;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+}
+
+.createQuiz:hover {
+    background: #4f46e5;
+    transform: translateY(-1px);
+}
+
+.searchWrapper {
+    position: relative;
+    flex: 1;
+    max-width: 320px;
+}
+
+.searchIcon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+}
+
+.searchInput {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 12px 14px 12px 42px;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.2s;
+}
+
+.searchInput:focus {
+    border-color: #6366f1;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+@media (max-width: 1024px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.card {
+    background: rgba(17, 24, 39, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    text-decoration: none;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.03);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.iconWrapper {
+    width: 48px;
+    height: 48px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #fff;
+}
+
+/* Override colors for dark theme if needed, but the basic color looks good */
+.iconJS { color: #f59e0b; }
+.iconTS { color: #3b82f6; }
+.iconReact { color: #06b6d4; }
+.iconHTML { color: #f97316; }
+.iconCSS { color: #8b5cf6; }
+.iconPython { color: #64748b; }
+.iconJava { color: #ef4444; }
+.iconSQL { color: #94a3b8; }
+.iconDefault { color: #64748b; }
+
+.cardInfo {
+    flex: 1;
+}
+
+.cardInfo h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    margin: 0 0 2px 0;
+}
+
+.topics {
+    font-size: 11px;
+    color: #6366f1;
+    font-weight: 600;
+    margin: 0 0 8px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background: rgba(99, 102, 241, 0.1);
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.cardMeta {
+    font-size: 13px;
+    color: #94a3b8;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.chevron {
+    color: #94a3b8;
+    margin-left: auto;
+}
+
+@media (max-width: 768px) {
+    .navSection {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .searchWrapper {
+        max-width: none;
+    }
+    .tabs {
+        justify-content: center;
+    }
+}

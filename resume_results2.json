@@ -1,0 +1,304 @@
+﻿{
+  "config": {
+    "configFile": "C:\\Users\\Murug\\Downloads\\interviewMock_bkp\\interviewMock_bkp\\playwright.config.ts",
+    "rootDir": "C:/Users/Murug/Downloads/interviewMock_bkp/interviewMock_bkp/tests/e2e",
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Murug/Downloads/interviewMock_bkp/interviewMock_bkp/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/Murug/Downloads/interviewMock_bkp/interviewMock_bkp/tests/e2e",
+        "testIgnore": [
+          "**/*.md"
+        ],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "runAgents": "none",
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.58.2",
+    "workers": 6,
+    "webServer": {
+      "command": "npm run dev",
+      "url": "http://127.0.0.1:3000",
+      "reuseExistingServer": true,
+      "timeout": 120000,
+      "env": {
+        "IS_TEST": "true"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "resume-workflow.spec.ts",
+      "file": "resume-workflow.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Resume Management Flow",
+          "file": "resume-workflow.spec.ts",
+          "line": 17,
+          "column": 6,
+          "specs": [
+            {
+              "title": "should allow navigating to start session",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "timedOut",
+                      "duration": 30052,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Murug\\Downloads\\interviewMock_bkp\\interviewMock_bkp\\tests\\e2e\\resume-workflow.spec.ts",
+                            "column": 20,
+                            "line": 21
+                          },
+                          "message": "Error: page.click: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('text=Start Mock Interview')\u001b[22m\n\n\n  19 |         // Mock dashboard API if needed, though getDashboardData handles fallback\n  20 |         await login(page);\n> 21 |         await page.click('text=Start Mock Interview');\n     |                    ^\n  22 |         await expect(page).toHaveURL(/.*\\/interviews\\/start/, { timeout: 30000 });\n  23 |     });\n  24 |\n    at C:\\Users\\Murug\\Downloads\\interviewMock_bkp\\interviewMock_bkp\\tests\\e2e\\resume-workflow.spec.ts:21:20"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "Attempting login with: test-1774584219488@example.com\n"
+                        },
+                        {
+                          "text": "PAGE LOG: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold\n"
+                        },
+                        {
+                          "text": "PAGE LOG: [HMR] connected\n"
+                        },
+                        {
+                          "text": "On signin page\n"
+                        },
+                        {
+                          "text": "PAGE LOG: Image with src \"/brand/logo.png\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.\nRead more: https://nextjs.org/docs/app/api-reference/components/image#loading\n"
+                        },
+                        {
+                          "text": "PAGE LOG: [Fast Refresh] rebuilding\n"
+                        },
+                        {
+                          "text": "Filled credentials, clicking submit\n"
+                        },
+                        {
+                          "text": "PAGE LOG: [Fast Refresh] done in 213ms\n"
+                        },
+                        {
+                          "text": "Waiting for dashboard URL...\n"
+                        },
+                        {
+                          "text": "PAGE LOG: [Fast Refresh] rebuilding\n"
+                        },
+                        {
+                          "text": "PAGE LOG: [Fast Refresh] done in 166ms\n"
+                        },
+                        {
+                          "text": "Login successful\n"
+                        },
+                        {
+                          "text": "PAGE LOG: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold\n"
+                        },
+                        {
+                          "text": "PAGE LOG: %c%s%c DASHBOARD_FETCH_ERROR: background: #e6e6e6;background: light-dark(rgba(0,0,0,0.1), rgba(255,255,255,0.25));color: #000000;color: light-dark(#000000, #ffffff);border-radius: 2px  Server   PrismaClientInitializationError: \nInvalid `__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[\"prisma\"].user.findUnique()` invocation in\nC:\\Users\\Murug\\Downloads\\interviewMock_bkp\\interviewMock_bkp\\.next\\dev\\server\\chunks\\ssr\\[root-of-the-server]__9a959fc3._.js:1134:156\n\n  1131         summary: \"Test E2E Session\"\n  1132     };\n  1133 }\nÔåÆ 1134 const user = await __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[\"prisma\"].user.findUnique(\nCan't reach database server at `localhost:5432`\n\nPlease make sure your database server is running at `localhost:5432`.\n    at getDashboardData (about://React/Server/C:%5CUsers%5CMurug%5CDownloads%5CinterviewMock_bkp%5CinterviewMock_bkp%5C.next%5Cdev%5Cserver%5Cchunks%5Cssr%5C%5Broot-of-the-server%5D__9a959fc3._.js?9:1134:22)\n    at Dashboard (about://React/Server/C:%5CUsers%5CMurug%5CDownloads%5CinterviewMock_bkp%5CinterviewMock_bkp%5C.next%5Cdev%5Cserver%5Cchunks%5Cssr%5C%5Broot-of-the-server%5D__9a959fc3._.js?10:1313:117)\n    at resolveErrorDev (http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_9212ccad._.js:1894:106)\n    at getOutlinedModel (http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_9212ccad._.js:1447:28)\n    at parseModelString (http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_9212ccad._.js:1561:50)\n    at Object.<anonymous> (http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_9212ccad._.js:2486:55)\n    at JSON.parse (<anonymous>)\n    at initializeModelChunk (http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_9212ccad._.js:1064:30)\n    at getOutlinedModel (http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_9212ccad._.js:1385:17)\n    at parseModelString (http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_9212ccad._.js:1615:50)\n    at Array.<anonymous> (http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_9212ccad._.js:2486:55)\n    at JSON.parse (<anonymous>)\n    at initializeModelChunk (http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_9212ccad._.js:1064:30)\n    at resolveConsoleEntry (http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_9212ccad._.js:2020:96)\n    at processFullStringRow (http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_9212ccad._.js:2421:17)\n    at processFullBinaryRow (http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_9212ccad._.js:2361:9)\n    at processBinaryChunk (http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_9212ccad._.js:2470:221)\n    at progress (http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_9212ccad._.js:2640:13)\n"
+                        },
+                        {
+                          "text": "PAGE LOG: [HMR] connected\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-03-27T04:03:39.224Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Murug\\Downloads\\interviewMock_bkp\\interviewMock_bkp\\test-results\\resume-workflow-Resume-Man-61f31-navigating-to-start-session-chromium\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "0baf712b870fe5a35dba-efa6e455197f445c573e",
+              "file": "resume-workflow.spec.ts",
+              "line": 18,
+              "column": 9
+            },
+            {
+              "title": "should handle resume lifecycle (upload, active, limit)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 11581,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('text=resume-1.pdf')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('text=resume-1.pdf')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('text=resume-1.pdf')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('text=resume-1.pdf')\u001b[22m\n\n    at C:\\Users\\Murug\\Downloads\\interviewMock_bkp\\interviewMock_bkp\\tests\\e2e\\resume-workflow.spec.ts:56:57",
+                        "location": {
+                          "file": "C:\\Users\\Murug\\Downloads\\interviewMock_bkp\\interviewMock_bkp\\tests\\e2e\\resume-workflow.spec.ts",
+                          "column": 57,
+                          "line": 56
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 54 |\u001b[39m\n \u001b[90m 55 |\u001b[39m         \u001b[90m// Wait for upload success alert or UI change\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 56 |\u001b[39m         \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'text=resume-1.pdf'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 57 |\u001b[39m         \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'text=Active'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m 58 |\u001b[39m         \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'text=Manage Resumes (1/3)'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m 59 |\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Murug\\Downloads\\interviewMock_bkp\\interviewMock_bkp\\tests\\e2e\\resume-workflow.spec.ts",
+                            "column": 57,
+                            "line": 56
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('text=resume-1.pdf')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('text=resume-1.pdf')\u001b[22m\n\n\n  54 |\n  55 |         // Wait for upload success alert or UI change\n> 56 |         await expect(page.locator('text=resume-1.pdf')).toBeVisible();\n     |                                                         ^\n  57 |         await expect(page.locator('text=Active')).toBeVisible();\n  58 |         await expect(page.locator('text=Manage Resumes (1/3)')).toBeVisible();\n  59 |\n    at C:\\Users\\Murug\\Downloads\\interviewMock_bkp\\interviewMock_bkp\\tests\\e2e\\resume-workflow.spec.ts:56:57"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "Attempting login with: test-1774584219783@example.com\n"
+                        },
+                        {
+                          "text": "PAGE LOG: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold\n"
+                        },
+                        {
+                          "text": "PAGE LOG: [HMR] connected\n"
+                        },
+                        {
+                          "text": "On signin page\n"
+                        },
+                        {
+                          "text": "PAGE LOG: Image with src \"/brand/logo.png\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.\nRead more: https://nextjs.org/docs/app/api-reference/components/image#loading\n"
+                        },
+                        {
+                          "text": "PAGE LOG: [Fast Refresh] rebuilding\n"
+                        },
+                        {
+                          "text": "Filled credentials, clicking submit\n"
+                        },
+                        {
+                          "text": "PAGE LOG: [Fast Refresh] done in 208ms\n"
+                        },
+                        {
+                          "text": "Waiting for dashboard URL...\n"
+                        },
+                        {
+                          "text": "PAGE LOG: [Fast Refresh] rebuilding\n"
+                        },
+                        {
+                          "text": "PAGE LOG: [Fast Refresh] done in 166ms\n"
+                        },
+                        {
+                          "text": "Login successful\n"
+                        },
+                        {
+                          "text": "PAGE LOG: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold\n"
+                        },
+                        {
+                          "text": "PAGE LOG: [HMR] connected\n"
+                        },
+                        {
+                          "text": "PAGE LOG: Failed to load resource: the server responded with a status of 500 (Internal Server Error)\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-03-27T04:03:39.427Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Murug\\Downloads\\interviewMock_bkp\\interviewMock_bkp\\test-results\\resume-workflow-Resume-Man-22376-ecycle-upload-active-limit--chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\Murug\\Downloads\\interviewMock_bkp\\interviewMock_bkp\\tests\\e2e\\resume-workflow.spec.ts",
+                        "column": 57,
+                        "line": 56
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "0baf712b870fe5a35dba-a392e44cfb9760a9c00f",
+              "file": "resume-workflow.spec.ts",
+              "line": 25,
+              "column": 9
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-03-27T04:03:35.130Z",
+    "duration": 35088.02,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

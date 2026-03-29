@@ -1,0 +1,227 @@
+﻿{
+  "config": {
+    "configFile": "C:\\Users\\Murug\\Downloads\\interviewMock_bkp\\interviewMock_bkp\\playwright.config.ts",
+    "rootDir": "C:/Users/Murug/Downloads/interviewMock_bkp/interviewMock_bkp/tests/e2e",
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Murug/Downloads/interviewMock_bkp/interviewMock_bkp/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/Murug/Downloads/interviewMock_bkp/interviewMock_bkp/tests/e2e",
+        "testIgnore": [
+          "**/*.md"
+        ],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "runAgents": "none",
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.58.2",
+    "workers": 6,
+    "webServer": {
+      "command": "npm run dev",
+      "url": "http://127.0.0.1:3000",
+      "reuseExistingServer": true,
+      "timeout": 120000
+    }
+  },
+  "suites": [
+    {
+      "title": "resume-workflow.spec.ts",
+      "file": "resume-workflow.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Resume Management Flow",
+          "file": "resume-workflow.spec.ts",
+          "line": 16,
+          "column": 6,
+          "specs": [
+            {
+              "title": "should allow navigating to start session",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "timedOut",
+                      "duration": 30046,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Murug\\Downloads\\interviewMock_bkp\\interviewMock_bkp\\tests\\e2e\\resume-workflow.spec.ts",
+                            "column": 24,
+                            "line": 12
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/dashboard/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:3000/auth/signin\"\u001b[39m\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 60000ms\u001b[22m\n\u001b[2m    32 ├ù unexpected value \"http://127.0.0.1:3000/auth/signin\"\u001b[22m\n\n\n  10 |     await page.locator('form button[type=\"submit\"]').click();\n  11 |     console.log('Waiting for dashboard URL...');\n> 12 |     await expect(page).toHaveURL(/\\/dashboard/, { timeout: 60000 });\n     |                        ^\n  13 |     console.log('Login successful');\n  14 | }\n  15 |\n    at login (C:\\Users\\Murug\\Downloads\\interviewMock_bkp\\interviewMock_bkp\\tests\\e2e\\resume-workflow.spec.ts:12:24)\n    at C:\\Users\\Murug\\Downloads\\interviewMock_bkp\\interviewMock_bkp\\tests\\e2e\\resume-workflow.spec.ts:18:9"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "Attempting login with: test-1774583465909@example.com\n"
+                        },
+                        {
+                          "text": "On signin page\n"
+                        },
+                        {
+                          "text": "Filled credentials, clicking submit\n"
+                        },
+                        {
+                          "text": "Waiting for dashboard URL...\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-03-27T03:51:05.655Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Murug\\Downloads\\interviewMock_bkp\\interviewMock_bkp\\test-results\\resume-workflow-Resume-Man-61f31-navigating-to-start-session-chromium\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "0baf712b870fe5a35dba-efa6e455197f445c573e",
+              "file": "resume-workflow.spec.ts",
+              "line": 17,
+              "column": 9
+            },
+            {
+              "title": "should handle resume lifecycle (upload, active, limit)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "timedOut",
+                      "duration": 30066,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Murug\\Downloads\\interviewMock_bkp\\interviewMock_bkp\\tests\\e2e\\resume-workflow.spec.ts",
+                            "column": 24,
+                            "line": 12
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/dashboard/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:3000/auth/signin\"\u001b[39m\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 60000ms\u001b[22m\n\u001b[2m    32 ├ù unexpected value \"http://127.0.0.1:3000/auth/signin\"\u001b[22m\n\n\n  10 |     await page.locator('form button[type=\"submit\"]').click();\n  11 |     console.log('Waiting for dashboard URL...');\n> 12 |     await expect(page).toHaveURL(/\\/dashboard/, { timeout: 60000 });\n     |                        ^\n  13 |     console.log('Login successful');\n  14 | }\n  15 |\n    at login (C:\\Users\\Murug\\Downloads\\interviewMock_bkp\\interviewMock_bkp\\tests\\e2e\\resume-workflow.spec.ts:12:24)\n    at C:\\Users\\Murug\\Downloads\\interviewMock_bkp\\interviewMock_bkp\\tests\\e2e\\resume-workflow.spec.ts:24:9"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "Attempting login with: test-1774583465969@example.com\n"
+                        },
+                        {
+                          "text": "On signin page\n"
+                        },
+                        {
+                          "text": "Filled credentials, clicking submit\n"
+                        },
+                        {
+                          "text": "Waiting for dashboard URL...\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-03-27T03:51:05.705Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Murug\\Downloads\\interviewMock_bkp\\interviewMock_bkp\\test-results\\resume-workflow-Resume-Man-22376-ecycle-upload-active-limit--chromium\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "0baf712b870fe5a35dba-a392e44cfb9760a9c00f",
+              "file": "resume-workflow.spec.ts",
+              "line": 23,
+              "column": 9
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-03-27T03:51:01.557Z",
+    "duration": 35028.82,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

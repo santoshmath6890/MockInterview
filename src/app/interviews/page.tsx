@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/db";
-import { getServerSession } from "next-auth/next";
-import { authOptions } from "@/app/api/auth/[...nextauth]/route";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
 import Link from "next/link";
 import {
     Calendar,
@@ -17,12 +17,13 @@ import { redirect } from "next/navigation";
 async function getInterviews(userId: string | undefined) {
     if (!userId) return [];
     try {
+        if (userId === "fallback-user-id") return [];
         return await prisma.interview.findMany({
             where: { userId },
             orderBy: { createdAt: "desc" }
         });
-    } catch (e) {
-        console.error("Failed to fetch interviews:", e);
+    } catch (e: any) {
+        console.error("Failed to fetch interviews:", e.message);
         return [];
     }
 }

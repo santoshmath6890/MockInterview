@@ -1,12 +1,16 @@
+"use client";
+
 import React from 'react';
-import { RefreshCcw } from 'lucide-react';
+import { RefreshCcw, Flame, Trophy } from 'lucide-react';
 import styles from './TopHeader.module.css';
 
 interface TopHeaderProps {
     userName: string;
+    streak?: number;
+    points?: number;
 }
 
-const TopHeader: React.FC<TopHeaderProps> = ({ userName }) => {
+const TopHeader: React.FC<TopHeaderProps> = ({ userName, streak = 0, points = 0 }) => {
     // Generate greeting based on time of day
     const hour = new Date().getHours();
     let greeting = 'Good evening';
@@ -25,7 +29,17 @@ const TopHeader: React.FC<TopHeaderProps> = ({ userName }) => {
             </div>
             
             <div className={styles.actions}>
-                <span className={styles.lastUpdated}>Updated just now</span>
+                <div className={styles.gamification}>
+                    <div className={styles.stat} title="Preparation Streak">
+                        <Flame size={18} color="#f97316" fill="#f97316" />
+                        <span>{streak}d Streak</span>
+                    </div>
+                    <div className={styles.stat} title="Total Points">
+                        <Trophy size={18} color="#f59e0b" fill="#f59e0b" />
+                        <span>{points} XP</span>
+                    </div>
+                </div>
+                <div className={styles.divider} />
                 <button className={styles.refreshBtn} onClick={handleRefresh}>
                     <RefreshCcw size={16} />
                     <span>Refresh</span>

@@ -1,0 +1,261 @@
+.container {
+    padding: 24px;
+    max-width: 1000px;
+    margin: 0 auto;
+    min-height: 100vh;
+}
+
+.summaryCard {
+    background: rgba(17, 24, 39, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 40px;
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    margin-bottom: 24px;
+}
+
+.scoreCircle {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.scoreLabel {
+    text-align: center;
+}
+
+.scoreValue {
+    font-size: 32px;
+    font-weight: 700;
+    color: #fff;
+    display: block;
+}
+
+.scoreText {
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+.messageArea h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 8px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.needsImprovement {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+}
+
+.greatJob {
+    background: rgba(34, 197, 94, 0.1);
+    color: #22c55e;
+}
+
+.metricsGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.metricCard {
+    background: rgba(17, 24, 39, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 20px;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.metricValue {
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.metricLabel {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.benchmarkSection {
+    background: rgba(17, 24, 39, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 32px;
+    margin-bottom: 24px;
+}
+
+.benchmarkHeader {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    color: #fff;
+    font-weight: 600;
+}
+
+.barContainer {
+    height: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+    margin-bottom: 8px;
+    position: relative;
+    overflow: hidden;
+}
+
+.bar {
+    height: 100%;
+    background: #ef4444; /* Highlighting score color */
+    border-radius: 6px;
+    transition: width 1s ease-out;
+}
+
+.reviewSection h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 16px;
+}
+
+.reviewList {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.questionItem {
+    background: rgba(17, 24, 39, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.questionHeader {
+    padding: 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.questionHeader:hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.statusIcon {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.correct { color: #22c55e; }
+.incorrect { color: #ef4444; }
+
+.questionTitle {
+    flex: 1;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.expandIcon {
+    color: #64748b;
+    transition: transform 0.2s;
+}
+
+.expandedBody {
+    padding: 0 20px 20px 52px;
+}
+
+.optionChip {
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    margin-bottom: 8px;
+    border: 1px solid transparent;
+}
+
+.userPick {
+    border-color: #ef4444;
+    background: rgba(239, 68, 68, 0.05);
+    color: #ef4444;
+}
+
+.correctAnswer {
+    border-color: #22c55e;
+    background: rgba(34, 197, 94, 0.05);
+    color: #22c55e;
+}
+
+.explanationBox {
+    margin-top: 20px;
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+    border-left: 2px solid #4f46e5;
+}
+
+.explanationTitle {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #4f46e5;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.explanationText {
+    font-size: 14px;
+    color: #94a3b8;
+    line-height: 1.6;
+}
+
+.actions {
+    display: flex;
+    gap: 16px;
+    margin-top: 32px;
+    justify-content: center;
+}
+
+.actionBtn {
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+}
+
+.primary {
+    background: #4f46e5;
+    color: #fff;
+    border: none;
+}
+
+.secondary {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+}

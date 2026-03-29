@@ -18,7 +18,11 @@ interface ResumeAnalysis {
 }
 
 // ─── helpers ──────────────────────────────────────────────────────────────────
-const ROLE_OPTIONS = ['Software Engineer', 'Product Manager', 'UX Designer', 'Data Scientist', 'DevOps Engineer'];
+const ROLE_OPTIONS = [
+    'Frontend Engineer', 'Backend Engineer', 'Fullstack Engineer', 
+    'Mobile Developer (iOS/Android)', 'DevOps/SRE', 'Data Engineer', 
+    'Embedded Systems', 'Cybersecurity Engineer'
+];
 
 /** Extract plain text from a file using FileReader (works for .txt / .csv).
  *  For .pdf we fall back to reading as binary and extracting visible text. */
@@ -102,11 +106,14 @@ export default function ResumePage() {
     };
 
     const roleKeyMap: Record<string, string> = {
-        'Software Engineer': 'SWE',
-        'Product Manager': 'PM',
-        'UX Designer': 'UX',
-        'Data Scientist': 'SWE',
-        'DevOps Engineer': 'SWE',
+        'Frontend Engineer': 'SWE',
+        'Backend Engineer': 'SWE',
+        'Fullstack Engineer': 'SWE',
+        'Mobile Developer (iOS/Android)': 'SWE',
+        'DevOps/SRE': 'SWE',
+        'Data Engineer': 'SWE',
+        'Embedded Systems': 'SWE',
+        'Cybersecurity Engineer': 'SWE',
     };
 
     const scoreColor = (s: number) => s >= 80 ? '#4caf50' : s >= 60 ? 'var(--primary-orange)' : '#ff5252';
@@ -257,7 +264,18 @@ export default function ResumePage() {
 
                     {/* AI Suggestions */}
                     <div className={`${styles.card} ${styles.fullCard} glass`}>
-                        <h3>AI Suggestions to Improve Your Score</h3>
+                        <div className={styles.cardHeaderWithAction}>
+                            <h3>AI Suggestions & Tailoring</h3>
+                            <button 
+                                className={styles.tailorBtn}
+                                onClick={() => {
+                                    alert("Generating tailored bullet points for your experience... This will analyze your projects and suggest technical phrasing.");
+                                    // In a real app, this would call a 'tailor' API
+                                }}
+                            >
+                                ✨ One-Click Tailor
+                            </button>
+                        </div>
                         <ol className={styles.suggestionList}>
                             {analysis.suggestions.map((s, i) => <li key={i}>{s}</li>)}
                         </ol>

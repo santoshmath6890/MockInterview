@@ -7,16 +7,13 @@ import { usePathname } from 'next/navigation';
 import { 
     LayoutDashboard, 
     Video, 
+    Cpu,
+    Layout,
     HelpCircle, 
-    Library, 
-    GraduationCap, 
     Map, 
     Target, 
-    FileText, 
-    Search, 
-    Briefcase, 
-    Bookmark, 
-    Crown,
+    FileSearch,
+    Github,
     LogOut
 } from 'lucide-react';
 import { signOut } from 'next-auth/react';
@@ -29,7 +26,7 @@ interface SidebarProps {
 const Sidebar: React.FC<SidebarProps> = ({ user }) => {
     const pathname = usePathname();
 
-    const isActive = (path: string) => pathname === path;
+    const isActive = (path: string) => pathname === path || (path !== '/dashboard' && pathname.startsWith(path));
 
     return (
         <aside className={styles.sidebar}>
@@ -46,71 +43,56 @@ const Sidebar: React.FC<SidebarProps> = ({ user }) => {
                 </Link>
             </div>
 
-            {/* Upgrade Banner */}
-            <div className={styles.upgradeSection}>
-                <button className={styles.upgradeBtn}>
-                    <Crown size={16} className={styles.upgradeIcon} />
-                    <span>Upgrade to Pro</span>
-                </button>
-            </div>
 
             <div className={styles.scrollArea}>
-                {/* PRACTICE */}
+                {/* INTERVIEW PREP */}
                 <div className={styles.navSection}>
-                    <h4 className={styles.sectionHeader}>PRACTICE</h4>
+                    <h4 className={styles.sectionHeader}>PREPARATION</h4>
                     <Link href="/dashboard" className={`${styles.navItem} ${isActive('/dashboard') ? styles.active : ''}`}>
                         <LayoutDashboard size={18} />
                         <span>Dashboard</span>
                     </Link>
-                    <Link href="/interviews/start" className={styles.navItem}>
+                    <Link href="/interviews/start" className={`${styles.navItem} ${isActive('/interviews') ? styles.active : ''}`}>
                         <Video size={18} />
-                        <span>AI Interview</span>
+                        <span>Mock Interview</span>
                     </Link>
-                    <Link href="/quiz" className={styles.navItem}>
-                        <HelpCircle size={18} />
-                        <span>Quiz</span>
+                    <Link href="/interviews/room?mode=coding" className={`${styles.navItem} ${isActive('/interviews/room?mode=coding') ? styles.active : ''}`}>
+                        <Cpu size={18} />
+                        <span>Coding Mode</span>
+                    </Link>
+                    <Link href="/interviews/room?mode=design" className={`${styles.navItem} ${isActive('/interviews/room?mode=design') ? styles.active : ''}`}>
+                        <Layout size={18} />
+                        <span>System Design</span>
                     </Link>
                 </div>
 
-                {/* LEARNING */}
+                {/* SELF-STUDY */}
                 <div className={styles.navSection}>
-                    <h4 className={styles.sectionHeader}>LEARNING</h4>
-                    <Link href="/questions" className={styles.navItem}>
-                        <Library size={18} />
-                        <span>Questions <span className={styles.badge}>10K+</span></span>
+                    <h4 className={styles.sectionHeader}>SELF-STUDY</h4>
+                    <Link href="/quiz" className={`${styles.navItem} ${isActive('/quiz') ? styles.active : ''}`}>
+                        <HelpCircle size={18} />
+                        <span>Knowledge Quiz</span>
                     </Link>
-                    <Link href="/courses" className={styles.navItem}>
-                        <GraduationCap size={18} />
-                        <span>Courses</span>
-                    </Link>
-                    <Link href="/paths" className={styles.navItem}>
+                    <Link href="/paths" className={`${styles.navItem} ${isActive('/paths') ? styles.active : ''}`}>
                         <Map size={18} />
                         <span>Study Paths</span>
                     </Link>
-                    <Link href="/assessments" className={styles.navItem}>
+                    <Link href="/assessments" className={`${styles.navItem} ${isActive('/assessments') ? styles.active : ''}`}>
                         <Target size={18} />
-                        <span>Assessments</span>
+                        <span>Skill Assessments</span>
                     </Link>
                 </div>
 
-                {/* CAREER */}
+                {/* PROFILE & TOOLS */}
                 <div className={styles.navSection}>
-                    <h4 className={styles.sectionHeader}>CAREER</h4>
-                    <Link href="/resume" className={styles.navItem}>
-                        <FileText size={18} />
-                        <span>Resume Builder</span>
+                    <h4 className={styles.sectionHeader}>TOOLS</h4>
+                    <Link href="/resume" className={`${styles.navItem} ${isActive('/resume') ? styles.active : ''}`}>
+                        <FileSearch size={18} />
+                        <span>Resume ATS</span>
                     </Link>
-                    <Link href="/resume-analyzer" className={styles.navItem}>
-                        <Search size={18} />
-                        <span>Resume Analyzer</span>
-                    </Link>
-                    <Link href="/jobs" className={styles.navItem}>
-                        <Briefcase size={18} />
-                        <span>Job Board <span className={styles.badge}>40K+</span></span>
-                    </Link>
-                    <Link href="/saved-jobs" className={styles.navItem}>
-                        <Bookmark size={18} />
-                        <span>Saved Jobs</span>
+                    <Link href="/projects" className={`${styles.navItem} ${isActive('/projects') ? styles.active : ''}`}>
+                        <Github size={18} />
+                        <span>GitHub Connect</span>
                     </Link>
                 </div>
             </div>

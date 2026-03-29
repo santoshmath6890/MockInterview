@@ -1,0 +1,257 @@
+.page {
+    padding: 32px 48px;
+    max-width: 1100px;
+    margin: 0 auto;
+    color: #fff;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 32px;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.header h1 {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin: 0 0 8px 0;
+    background: linear-gradient(135deg, #fff 60%, #818cf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.header p {
+    color: #64748b;
+    font-size: 15px;
+    margin: 0;
+}
+
+.newBtn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    border: none;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+
+.newBtn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(99, 102, 241, 0.4);
+}
+
+/* Summary Row */
+.summaryRow {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.summaryCard {
+    background: rgba(17, 24, 39, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 14px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.cardIcon { color: #6366f1; flex-shrink: 0; }
+
+.cardValue {
+    font-size: 24px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 4px;
+}
+
+.cardLabel {
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 500;
+}
+
+/* Empty State */
+.emptyState {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 24px;
+    background: rgba(17, 24, 39, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 20px;
+    gap: 16px;
+}
+
+.emptyIcon { color: #334155; }
+
+.emptyState h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0;
+    color: #e2e8f0;
+}
+
+.emptyState p {
+    color: #64748b;
+    font-size: 15px;
+    max-width: 440px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.startQuizBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 24px;
+    background: rgba(99, 102, 241, 0.1);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    border-radius: 10px;
+    color: #818cf8;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+    margin-top: 8px;
+}
+
+.startQuizBtn:hover {
+    background: rgba(99, 102, 241, 0.18);
+    color: #a5b4fc;
+}
+
+/* Assessment List */
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    background: rgba(17, 24, 39, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 16px;
+    transition: all 0.2s;
+    gap: 16px;
+}
+
+.card:hover {
+    border-color: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.cardLeft {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: 1;
+    min-width: 0;
+}
+
+.iconBox {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: rgba(99, 102, 241, 0.1);
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #818cf8;
+    flex-shrink: 0;
+}
+
+.cardInfo h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #e2e8f0;
+    margin: 0 0 6px 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cardMeta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    color: #475569;
+}
+
+.cardMeta span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.statusBadge {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 2px 8px;
+    border-radius: 20px;
+}
+
+.statusCompleted { background: rgba(16, 185, 129, 0.12); color: #10b981; }
+.statusProgress { background: rgba(245, 158, 11, 0.12); color: #f59e0b; }
+
+.cardRight {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.scoreBadge {
+    display: flex;
+    align-items: baseline;
+    gap: 2px;
+}
+
+.scoreNum {
+    font-size: 24px;
+    font-weight: 800;
+    color: #fff;
+}
+
+.scoreMax {
+    font-size: 14px;
+    color: #64748b;
+}
+
+.naScore {
+    font-size: 18px;
+    font-weight: 700;
+    color: #334155;
+}
+
+.chevron { color: #334155; }
+
+@media (max-width: 640px) {
+    .page { padding: 20px 20px; }
+    .header h1 { font-size: 24px; }
+    .summaryRow { grid-template-columns: repeat(2, 1fr); }
+}

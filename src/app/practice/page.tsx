@@ -1,174 +1,142 @@
-"use client";
+'use client';
 
 import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
+import { 
+    Search, Plus, Filter, Users, LayoutGrid, 
+    BookOpen, Loader2, RefreshCw 
+} from 'lucide-react';
 import styles from './Practice.module.css';
-import { BookOpen, ExternalLink, ChevronDown, ChevronUp, Zap, Target, Clock, ArrowLeft } from 'lucide-react';
-import type { PersonalisedPlan, ImprovementTopic, PracticeQuestion } from '@/application/services/LearningEngine';
+import StudyPathCard from '@/components/StudyPath/StudyPathCard';
+import StudyPathGeneratorModal from '@/components/StudyPath/StudyPathGeneratorModal';
 
-export default function PracticePage() {
-    const [plan, setPlan] = useState<PersonalisedPlan | null>(null);
-    const [message, setMessage] = useState('');
-    const [isLoading, setIsLoading] = useState(true);
-    const [expandedTopic, setExpandedTopic] = useState<number | null>(0);
+export default function StudyPathsPage() {
+    const [paths, setPaths] = useState<any[]>([]);
+    const [loading, setLoading] = useState(true);
+    const [isModalOpen, setIsModalOpen] = useState(false);
+    const [filters, setFilters] = useState({
+        search: '',
+        difficulty: 'All',
+        role: 'All'
+    });
+
+    const fetchPaths = async () => {
+        setLoading(true);
+        try {
+            const query = new URLSearchParams(filters).toString();
+            const res = await fetch(`/api/study-paths?${query}`);
+            const data = await res.json();
+            setPaths(data.paths || []);
+        } catch (error) {
+            console.error('Failed to fetch paths:', error);
+        } finally {
+            setLoading(false);
+        }
+    };
 
     useEffect(() => {
-        const fetchPlan = async () => {
-            try {
-                const res = await fetch('/api/practice');
-                if (res.ok) {
-                    const data = await res.json();
-                    if (data.plan) {
-                        setPlan(data.plan);
-                    } else {
-                        setMessage(data.message || 'No practice plan available yet.');
-                    }
-                } else {
-                    setMessage('Please sign in to access your personalised practice plan.');
-                }
-            } catch (e) {
-                setMessage('Could not load your practice plan. Please try again.');
-            } finally {
-                setIsLoading(false);
-            }
-        };
-        fetchPlan();
-    }, []);
+        fetchPaths();
+    }, [filters.difficulty, filters.role]);
 
-    const priorityColor = (p: string) => p === 'High' ? '#ff5252' : p === 'Medium' ? 'var(--primary-orange)' : '#4caf50';
-    const difficultyColor = (d: string) => d === 'Hard' ? '#ff5252' : d === 'Medium' ? 'var(--primary-orange)' : '#4caf50';
-
-    if (isLoading) {
-        return (
-            <div className={styles.loading}>
-                <div className={styles.spinner}></div>
-                <p>Building your personalised practice plan...</p>
-            </div>
-        );
-    }
+    const handleSearch = (e: React.FormEvent) => {
+        e.preventDefault();
+        fetchPaths();
+    };
 
     return (
-        <div className={styles.container}>
+        <div className={styles.page}>
             <header className={styles.header}>
-                <Link href="/" className={styles.backLink}><ArrowLeft size={18} /> Back to Hub</Link>
-                <div>
-                    <h1 className="gradient-text">Practice Weak Skills</h1>
-                    <p className={styles.subtitle}>Personalised exercises and resources based on your interview performance.</p>
+                <div className={styles.headerContent}>
+                    <div className={styles.titleArea}>
+                        <h1>Study Paths</h1>
+                        <p>Explore structured learning paths to guide your interview preparation</p>
+                    </div>
+                    <button 
+                        className={styles.createBtn}
+                        onClick={() => setIsModalOpen(true)}
+                    >
+                        <Plus size={18} /> Create Study Path
+                    </button>
+                </div>
+
+                <div className={styles.toolbar}>
+                    <form className={styles.searchWrapper} onSubmit={handleSearch}>
+                        <Search className={styles.searchIcon} size={18} />
+                        <input 
+                            type="text" 
+                            placeholder="Search study paths..." 
+                            value={filters.search}
+                            onChange={(e) => setFilters({ ...filters, search: e.target.value })}
+                        />
+                    </form>
+
+                    <div className={styles.filters}>
+                        <div className={styles.selectWrapper}>
+                            <Filter size={16} className={styles.selectIcon} />
+                            <select 
+                                value={filters.difficulty}
+                                onChange={(e) => setFilters({ ...filters, difficulty: e.target.value })}
+                            >
+                                <option value="All">All Intensities</option>
+                                <option value="Beginner">Beginner</option>
+                                <option value="Intermediate">Intermediate</option>
+                                <option value="Advanced">Advanced</option>
+                            </select>
+                        </div>
+
+                        <div className={styles.selectWrapper}>
+                            <Users size={16} className={styles.selectIcon} />
+                            <select 
+                                value={filters.role}
+                                onChange={(e) => setFilters({ ...filters, role: e.target.value })}
+                            >
+                                <option value="All">All Roles</option>
+                                <option value="Frontend Developer">Frontend Developer</option>
+                                <option value="Backend Developer">Backend Developer</option>
+                                <option value="Full Stack Developer">Full Stack Developer</option>
+                                <option value="Software Engineer">Software Engineer</option>
+                                <option value="Web Developer">Web Developer</option>
+                            </select>
+                        </div>
+                    </div>
                 </div>
             </header>
 
-            {!plan ? (
-                <div className={`${styles.emptyState} glass`}>
-                    <BookOpen size={64} color="var(--primary-blue)" style={{ opacity: 0.5 }} />
-                    <h2>No Plan Yet</h2>
-                    <p>{message}</p>
-                    <Link href="/interviews/start" className="premium-btn" style={{ textDecoration: 'none', display: 'inline-block', marginTop: '24px' }}>
-                        Start Your First Interview
-                    </Link>
-                </div>
-            ) : (
-                <>
-                    {/* Summary Card */}
-                    <div className={`${styles.summaryCard} glass animate-fade-in`}>
-                        <div className={styles.summaryLeft}>
-                            <div className={styles.planBadge}>Your Plan</div>
-                            <h2>{plan.targetRole} Interview Mastery</h2>
-                            <p>{plan.summaryMessage}</p>
-                        </div>
-                        <div className={styles.summaryStats}>
-                            <div className={styles.stat}>
-                                <div className={styles.statVal}>{plan.weeklyGoalHours}h</div>
-                                <div className={styles.statLabel}>Weekly Goal</div>
-                            </div>
-                            <div className={styles.stat}>
-                                <div className={styles.statVal}>{plan.topics.length}</div>
-                                <div className={styles.statLabel}>Focus Areas</div>
-                            </div>
-                            <div className={styles.stat}>
-                                <div className={styles.statVal}>{plan.topics.reduce((a, t) => a + t.practiceQuestions.length, 0)}</div>
-                                <div className={styles.statLabel}>Practice Qs</div>
-                            </div>
-                        </div>
+            <main className={styles.main}>
+                {loading ? (
+                    <div className={styles.loadingState}>
+                        <Loader2 className={styles.spinner} size={40} />
+                        <p>Loading your study paths...</p>
                     </div>
-
-                    {/* Topic Cards */}
-                    <div className={styles.topicList}>
-                        {plan.topics.map((topic, idx) => (
-                            <div key={idx} className={`${styles.topicCard} glass animate-fade-in`}>
-                                <div
-                                    className={styles.topicHeader}
-                                    onClick={() => setExpandedTopic(expandedTopic === idx ? null : idx)}
-                                >
-                                    <div className={styles.topicLeft}>
-                                        <div className={styles.priorityDot} style={{ background: priorityColor(topic.priority) }}></div>
-                                        <div>
-                                            <h3>{topic.skill}</h3>
-                                            <span className={styles.priorityLabel} style={{ color: priorityColor(topic.priority) }}>
-                                                {topic.priority} Priority
-                                            </span>
-                                        </div>
-                                    </div>
-                                    <div className={styles.topicRight}>
-                                        <div className={styles.levelBar}>
-                                            <div className={styles.levelCurrent} style={{ width: `${topic.currentLevel * 10}%` }}></div>
-                                            <div className={styles.levelTarget} style={{ left: `${topic.targetLevel * 10}%` }}></div>
-                                        </div>
-                                        <span className={styles.levelText}>{topic.currentLevel}/10 → {topic.targetLevel}/10</span>
-                                        {expandedTopic === idx ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
-                                    </div>
-                                </div>
-
-                                {expandedTopic === idx && (
-                                    <div className={styles.topicBody}>
-                                        {/* Practice Questions */}
-                                        <div className={styles.section}>
-                                            <h4><Zap size={16} /> Practice Questions</h4>
-                                            {topic.practiceQuestions.map((q, qIdx) => (
-                                                <div key={qIdx} className={styles.questionCard}>
-                                                    <div className={styles.qTop}>
-                                                        <span className={styles.qDifficulty} style={{ color: difficultyColor(q.difficulty) }}>{q.difficulty}</span>
-                                                        <span className={styles.qTopic}>{q.topic}</span>
-                                                    </div>
-                                                    <p className={styles.qText}>{q.question}</p>
-                                                    <div className={styles.idealApproach}>
-                                                        <label>Ideal Approach</label>
-                                                        <p>{q.idealApproach}</p>
-                                                    </div>
-                                                    <div className={styles.keywords}>
-                                                        {q.keywordsToInclude.map((kw, ki) => (
-                                                            <span key={ki} className={styles.kwChip}>{kw}</span>
-                                                        ))}
-                                                    </div>
-                                                </div>
-                                            ))}
-                                        </div>
-
-                                        {/* Resources */}
-                                        <div className={styles.section}>
-                                            <h4><BookOpen size={16} /> Learning Resources</h4>
-                                            <div className={styles.resourceGrid}>
-                                                {topic.resources.map((r, rIdx) => (
-                                                    <a key={rIdx} href={r.url} target="_blank" rel="noopener noreferrer" className={styles.resourceCard}>
-                                                        <div className={styles.resourceTop}>
-                                                            <span className={styles.resourceType}>{r.type}</span>
-                                                            <ExternalLink size={14} />
-                                                        </div>
-                                                        <p className={styles.resourceTitle}>{r.title}</p>
-                                                        <div className={styles.resourceMeta}>
-                                                            <Clock size={12} /> {r.estimatedTime}
-                                                            <span className={styles.relevanceScore}>{r.relevanceScore}% match</span>
-                                                        </div>
-                                                    </a>
-                                                ))}
-                                            </div>
-                                        </div>
-                                    </div>
-                                )}
-                            </div>
+                ) : paths.length === 0 ? (
+                    <div className={styles.emptyState}>
+                        <div className={styles.emptyIcon}>
+                            <BookOpen size={48} />
+                        </div>
+                        <h2>No study paths found</h2>
+                        <p>Try adjusting your filters or create a new personalized AI study path.</p>
+                        <button 
+                            className={styles.createBtn}
+                            onClick={() => setIsModalOpen(true)}
+                        >
+                            <Plus size={18} /> Create Your First Path
+                        </button>
+                    </div>
+                ) : (
+                    <div className={styles.grid}>
+                        {paths.map(path => (
+                            <StudyPathCard key={path.id} path={path} />
                         ))}
                     </div>
-                </>
-            )}
+                )}
+            </main>
+
+            <StudyPathGeneratorModal 
+                isOpen={isModalOpen} 
+                onClose={() => setIsModalOpen(false)}
+                onSuccess={(newPath) => {
+                    setPaths([newPath, ...paths]);
+                }}
+            />
         </div>
     );
 }

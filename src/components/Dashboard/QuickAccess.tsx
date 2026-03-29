@@ -1,80 +1,65 @@
 import React from 'react';
 import Link from 'next/link';
-import { Video, HelpCircle, Target, FileText, Briefcase, MessageSquare, GraduationCap, Library } from 'lucide-react';
+import { 
+    Video, HelpCircle, Target, FileText, 
+    Github, Cpu, Layout, FileSearch 
+} from 'lucide-react';
 import styles from './QuickAccess.module.css';
 
 const quickAccessItems = [
     {
-        title: 'Interview',
-        description: 'Practice mock interviews',
+        title: 'Mock Interview',
+        description: 'Practice HR & Technical',
         icon: <Video size={20} />,
         href: '/interviews/start',
         color: '#3b82f6',
         bg: 'rgba(59, 130, 246, 0.15)',
-        badge: ''
+        badge: 'AI'
     },
     {
-        title: 'Quiz',
-        description: 'Test your knowledge',
-        icon: <HelpCircle size={20} />,
-        href: '/quiz',
+        title: 'Coding Mode',
+        description: 'DSA & Algorithms',
+        icon: <Cpu size={20} />,
+        href: '/interviews/room?mode=coding',
         color: '#a855f7',
         bg: 'rgba(168, 85, 247, 0.15)',
-        badge: ''
+        badge: 'Live'
     },
     {
-        title: 'Assessments',
-        description: 'Skill assessments',
-        icon: <Target size={20} />,
-        href: '/assessments',
+        title: 'System Design',
+        description: 'Scalable Architecture',
+        icon: <Layout size={20} />,
+        href: '/interviews/room?mode=design',
         color: '#10b981',
-        bg: 'rgba(16, 185, 129, 0.15)',
-        badge: ''
+        bg: 'rgba(16, 184, 129, 0.15)',
+        badge: 'PRO'
     },
     {
-        title: 'Resume',
-        description: 'AI-powered builder',
-        icon: <FileText size={20} />,
+        title: 'Resume ATS',
+        description: 'Optimizer & Scorer',
+        icon: <FileSearch size={20} />,
         href: '/resume',
         color: '#f59e0b',
         bg: 'rgba(245, 158, 11, 0.15)',
-        badge: ''
+        badge: 'New'
     },
     {
-        title: 'Jobs',
-        description: 'Find opportunities',
-        icon: <Briefcase size={20} />,
-        href: '/jobs',
+        title: 'GitHub Repos',
+        description: 'Project-based Drills',
+        icon: <Github size={20} />,
+        href: '/projects',
         color: '#6366f1',
         bg: 'rgba(99, 102, 241, 0.15)',
-        badge: '40K+'
+        badge: 'Connect'
     },
     {
-        title: 'Forum',
-        description: 'Join discussions',
-        icon: <MessageSquare size={20} />,
-        href: '/forum',
+        title: 'Knowledge Quizzes',
+        description: 'Category-wise MCQ',
+        icon: <HelpCircle size={20} />,
+        href: '/quiz',
         color: '#ec4899',
         bg: 'rgba(236, 72, 153, 0.15)',
         badge: ''
-    },
-    {
-        title: 'Courses',
-        description: 'Learn new skills',
-        icon: <GraduationCap size={20} />,
-        href: '/courses',
-        color: '#14b8a6',
-        bg: 'rgba(20, 184, 166, 0.15)',
-        badge: ''
-    },
-    {
-        title: 'Questions',
-        description: 'Practice Q&A',
-        icon: <Library size={20} />,
-        href: '/questions',
-        color: '#f97316',
-        bg: 'rgba(249, 115, 22, 0.15)',
-        badge: '10K+'
     }
 ];
 

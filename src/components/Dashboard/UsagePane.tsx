@@ -1,14 +1,17 @@
 import React from 'react';
 import styles from './UsagePane.module.css';
 
-const usageData = [
-    { label: 'Interviews', used: 0, limit: 3 },
-    { label: 'Quizzes', used: 0, limit: 10 },
-    { label: 'Assessments', used: 0, limit: 2 },
-    { label: 'AI Questions', used: 0, limit: 20 },
-];
+interface UsageItem {
+    label: string;
+    used: number;
+    limit: number;
+}
 
-const UsagePane: React.FC = () => {
+interface UsagePaneProps {
+    usageData: UsageItem[];
+}
+
+const UsagePane: React.FC<UsagePaneProps> = ({ usageData }) => {
     return (
         <div className={`${styles.container} glass`}>
             <div className={styles.header}>

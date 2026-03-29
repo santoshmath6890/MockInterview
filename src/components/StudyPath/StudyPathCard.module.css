@@ -1,0 +1,133 @@
+.card {
+    background: rgba(17, 24, 39, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    background: rgba(255, 255, 255, 0.03);
+    border-color: #6366f1;
+}
+
+.content {
+    padding: 24px;
+    flex: 1;
+}
+
+.title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 8px 0;
+}
+
+.description {
+    font-size: 0.9rem;
+    color: #94a3b8;
+    margin: 0 0 16px 0;
+    line-height: 1.5;
+}
+
+.meta {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.metaItem {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    color: #94a3b8;
+}
+
+.diffBadge {
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.75rem;
+}
+
+.diffBeginner { background: rgba(16, 185, 129, 0.1); color: #10b981; }
+.diffIntermediate { background: rgba(59, 130, 246, 0.1); color: #3b82f6; }
+.diffAdvanced { background: rgba(245, 158, 11, 0.1); color: #f59e0b; }
+
+.moduleSection {
+    margin-bottom: 20px;
+}
+
+.moduleLabel {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #fff;
+    margin: 0 0 8px 0;
+}
+
+.moduleList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.moduleItem {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: #94a3b8;
+    padding: 4px 0;
+}
+
+.moduleTitle { flex: 1; }
+.moduleDuration { color: #94a3b8; margin-left: 8px; }
+
+.moreModules {
+    font-size: 0.8rem;
+    color: #94a3b8;
+    margin-top: 4px;
+    font-style: italic;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tag {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #94a3b8;
+}
+
+.viewBtn {
+    width: 100%;
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.03);
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.viewBtn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #6366f1;
+}

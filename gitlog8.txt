@@ -1,0 +1,3 @@
+1df2c5b feat: complete dashboard redesign and build fixes
+2f670fe feat: initialize core project scaffolding and application architecture
+d1da0b0 Initial commit: Landing page redesign and SQLite migration

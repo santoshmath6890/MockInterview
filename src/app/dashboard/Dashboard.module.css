@@ -15,20 +15,35 @@
 }
 
 .bottomSection {
-    display: grid;
-    grid-template-columns: 1fr 300px;
-    gap: 24px;
+    display: flex;
+    gap: 32px;
+    margin-top: 32px;
+}
+
+.leftCol {
     flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.rightCol {
+    width: 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
 }
 
 .quickAccessWrapper {
-    display: flex;
-    flex-direction: column;
+    width: 100%;
+}
+
+.recentActivityWrapper {
+    width: 100%;
 }
 
 .usagePaneWrapper {
-    display: flex;
-    flex-direction: column;
+    width: 100%;
 }
 
 @media (max-width: 1024px) {

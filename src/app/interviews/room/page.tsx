@@ -7,8 +7,9 @@ import { SessionService, type Message } from '@/application/services/SessionServ
 import { ROLE_PROMPTS, type RoleKey } from '@/ai/prompts/roles';
 import { 
     Mic, Send, FileText, Trash2, Check, Video, Volume2, 
-    Settings, Loader2, BarChart, Eye, Activity 
+    Settings, Loader2, BarChart, Eye, Activity, Code, MessageCircle, Lightbulb
 } from 'lucide-react';
+import CodingEditor from '@/components/Interview/CodingEditor';
 
 const InterviewRoom = () => {
     const router = useRouter();
@@ -20,6 +21,9 @@ const InterviewRoom = () => {
     const [isVoiceMode, setIsVoiceMode] = useState(false);
     const [isListening, setIsListening] = useState(false);
     const [isFinishing, setIsFinishing] = useState(false);
+    const [isCodingMode, setIsCodingMode] = useState(false);
+    const [isDesignMode, setIsDesignMode] = useState(false);
+    const [isAudioOnly, setIsAudioOnly] = useState(false);
     
     // Video and Audio Stream State
     const videoRef = useRef<HTMLVideoElement>(null);
@@ -196,20 +200,58 @@ const InterviewRoom = () => {
             )}
 
             <div className={styles.mainInterface}>
-                <div className={`${styles.aiAvatarSection} glass`}>
-                    <div className={styles.videoContainer}>
-                        <video 
-                            ref={videoRef} 
-                            autoPlay 
-                            muted 
-                            playsInline 
-                            className={styles.cameraFeed}
-                        />
-                        {streamError && <div className={styles.streamError}>{streamError}</div>}
-                        <div className={styles.overlay}>
-                            <div className={styles.liveIndicator}>LIVE</div>
+                <div className={`${styles.aiAvatarSection} glass ${isCodingMode ? styles.codingLayout : ''}`}>
+                    {!isCodingMode ? (
+                        <div className={styles.videoWrapper}>
+                            {!isAudioOnly ? (
+                                <video 
+                                    ref={videoRef} 
+                                    autoPlay 
+                                    muted 
+                                    playsInline 
+                                    className={styles.userVideo} 
+                                />
+                            ) : (
+                                <div className={styles.audioOnlyPlaceholder}>
+                                    <Mic size={48} color="var(--primary-blue)" />
+                                    <p>Audio-Only Mode Active</p>
+                                    <span className={styles.bandwidthTag}>Low Bandwidth Optimized</span>
+                                </div>
+                            )}
+                            <div className={styles.videoOverlay}>
+                                {streamError && <div className={styles.streamError}>{streamError}</div>}
+                                <div className={styles.overlay}>
+                                    <div className={styles.liveIndicator}>LIVE</div>
+                                </div>
+                            </div>
                         </div>
-                    </div>
+                    ) : (
+                        <div className={styles.editorWrapper}>
+                            {!isDesignMode ? (
+                                <CodingEditor 
+                                    initialCode="// Write your solution here...\n\nfunction solve() {\n    console.log('Hello Engineering Student!');\n    return true;\n}"
+                                    onRun={(code) => {
+                                        sessionService.addUserMessage(`[Action: Ran Code] \n${code}`, 0);
+                                    }}
+                                />
+                            ) : (
+                                <div className={styles.designCanvas}>
+                                    {/* System Design Whiteboard / Mermaid Editor */}
+                                    <div className={styles.designHeader}>System Design Whiteboard</div>
+                                    <textarea 
+                                        className={styles.designInput}
+                                        placeholder="Define your architecture using Mermaid syntax... (e.g. graph TD; A-->B;)"
+                                        onChange={(e) => {
+                                             // In a real app, this would update a Mermaid preview
+                                        }}
+                                    />
+                                    <div className={styles.designTip}>
+                                        <Lightbulb size={14} /> Tip: Use Mermaid syntax to generate real-time architecture diagrams.
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+                    )}
                     <div className={styles.interviewerInfo}>
                         <p className={styles.roleName}>{ROLE_PROMPTS[role].title}</p>
                         <span className={styles.statusLabel}>
@@ -243,6 +285,29 @@ const InterviewRoom = () => {
 
                     <div className={styles.inputArea}>
                         <button
+                            className={`${styles.modeToggle} ${!isCodingMode && !isDesignMode ? styles.activeMode : ''}`}
+                            onClick={() => { setIsCodingMode(false); setIsDesignMode(false); }}
+                            title="Chat Mode"
+                        >
+                            <MessageCircle size={20} />
+                        </button>
+                        <button
+                            className={`${styles.modeToggle} ${isCodingMode && !isDesignMode ? styles.activeMode : ''}`}
+                            onClick={() => { setIsCodingMode(true); setIsDesignMode(false); }}
+                            title="Coding Mode"
+                        >
+                            <Code size={20} />
+                        </button>
+                        <button
+                            className={`${styles.modeToggle} ${isDesignMode ? styles.activeMode : ''}`}
+                            onClick={() => { setIsDesignMode(true); setIsCodingMode(false); }}
+                            title="System Design Mode"
+                        >
+                            <FileText size={20} />
+                        </button>
+
+                        <div className={styles.divider} />
+                        <button
                             className={`${styles.voiceToggle} ${isVoiceMode ? styles.activeVoice : ''}`}
                             onClick={() => setIsVoiceMode(!isVoiceMode)}
                         >
@@ -267,6 +332,14 @@ const InterviewRoom = () => {
                                 </button>
                             )}
                         </div>
+
+                        <button 
+                            className={`${styles.modeToggle} ${isAudioOnly ? styles.activeMode : ''}`}
+                            onClick={() => setIsAudioOnly(!isAudioOnly)}
+                            title={isAudioOnly ? "Switch to Video" : "Switch to Audio-Only"}
+                        >
+                            {isAudioOnly ? <Video size={18} /> : <Volume2 size={18} />}
+                        </button>
 
                         <button
                             className={styles.sendBtn}

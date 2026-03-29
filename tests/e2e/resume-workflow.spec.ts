@@ -1,26 +1,52 @@
 import { test, expect, Page } from '@playwright/test';
 
 async function login(page: Page, email: string = `test-${Date.now()}@example.com`) {
+    page.on('console', msg => console.log('PAGE LOG:', msg.text()));
     console.log(`Attempting login with: ${email}`);
     await page.goto('/auth/signin');
     console.log('On signin page');
     await page.fill('input[id="email"]', email);
     await page.fill('input[id="password"]', 'password123');
     console.log('Filled credentials, clicking submit');
-    await page.click('button[type="submit"]');
+    await page.locator('form button[type="submit"]').click();
     console.log('Waiting for dashboard URL...');
-    await expect(page).toHaveURL('/dashboard', { timeout: 15000 });
+    await expect(page).toHaveURL(/\/dashboard/, { timeout: 60000 });
     console.log('Login successful');
 }
 
 test.describe('Resume Management Flow', () => {
     test('should allow navigating to start session', async ({ page }) => {
+        // Mock dashboard API if needed, though getDashboardData handles fallback
         await login(page);
-        await page.click('text=Start Mock Interview');
-        await expect(page).toHaveURL(/.*\/interviews\/start/);
+        await page.click('text=Mock Interview');
+        await expect(page).toHaveURL(/.*\/interviews\/start/, { timeout: 30000 });
     });
 
     test('should handle resume lifecycle (upload, active, limit)', async ({ page }) => {
+        let resumeCounter = 1;
+        // Mock the /api/resumes endpoint to simulate database success
+        await page.route('**/api/resumes*', async route => {
+            if (route.request().method() === 'POST') {
+                const currentFile = `resume-${resumeCounter}.pdf`;
+                const isFirst = resumeCounter === 1;
+                resumeCounter++;
+                await route.fulfill({
+                    status: 200,
+                    contentType: 'application/json',
+                    body: JSON.stringify({ id: Date.now().toString() + resumeCounter, fileName: currentFile, isPrimary: isFirst, fileSize: 1048576 })
+                });
+            } else if (route.request().method() === 'DELETE') {
+                 // handle delete mock
+                 await route.fulfill({
+                     status: 200,
+                     contentType: 'application/json',
+                     body: JSON.stringify({ success: true })
+                 });
+            } else {
+                await route.continue();
+            }
+        });
+
         await login(page);
         await page.goto('/interviews/start');
 

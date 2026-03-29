@@ -3,7 +3,8 @@ import Image from "next/image";
 import {
   Mic, Video, BarChart3, Brain, FileText, CheckCircle2,
   Star, Zap, Users, Shield, Trophy, ChevronRight,
-  Play, Globe, Clock, TrendingUp, MessageSquare, Target
+  Play, Globe, Clock, TrendingUp, MessageSquare, Target,
+  Code2, LayoutGrid
 } from "lucide-react";
 import styles from "./page.module.css";
 
@@ -35,9 +36,21 @@ const features = [
     color: "#D97706",
   },
   {
+    icon: <Code2 size={28} />,
+    title: "Integrated Coding Interview",
+    desc: "Practice DSA and coding problems in a live editor with real-time evaluation and AI hints.",
+    color: "#059669",
+  },
+  {
+    icon: <LayoutGrid size={28} />,
+    title: "System Design Evaluation",
+    desc: "Solve real-world architecture problems and get feedback on scalability and design patterns.",
+    color: "#7C3AED",
+  },
+  {
     icon: <FileText size={28} />,
-    title: "AI Resume Builder & ATS Checker",
-    desc: "Upload your resume for ATS scoring, keyword gap analysis, and one-click tailoring.",
+    title: "ATS-Based Resume Analysis",
+    desc: "Upload your resume for keyword optimization, formatting suggestions, and role-match score.",
     color: "#DC2626",
   },
   {
@@ -45,18 +58,6 @@ const features = [
     title: "Adaptive Difficulty Engine",
     desc: "Questions automatically get harder or easier based on how well you're doing.",
     color: "#0891B2",
-  },
-  {
-    icon: <Globe size={28} />,
-    title: "500+ Job Roles, 12 Industries",
-    desc: "Software Engineer, Product Manager, Data Scientist, UX Designer, and hundreds more.",
-    color: "#7C3AED",
-  },
-  {
-    icon: <Trophy size={28} />,
-    title: "Company-Specific Modes",
-    desc: "Practice with the exact hiring bar of Google, Amazon, Microsoft, Meta, or Netflix.",
-    color: "#059669",
   },
 ];
 
@@ -122,40 +123,23 @@ const pricingPlans = [
     href: "/auth/signup",
   },
   {
-    name: "Pro",
-    price: "₹599",
+    name: "Student Pro",
+    price: "₹499",
     period: "/ month",
     highlight: true,
     badge: "Most Popular",
     features: [
       "Unlimited AI Interviews",
-      "Full multimodal analytics",
-      "Voice + video interview mode",
+      "Live Coding & System Design Mode",
+      "Full Multimodal Analytics",
+      "Resume ATS Analyser & Optimizer",
+      "GitHub Repo Integration",
+      "Personalised Practice Plan",
       "Company-specific simulations",
-      "AI Answer Enhancement",
-      "Resume ATS Analyser",
-      "Personalised practice plan",
       "Priority support",
     ],
     cta: "Start 7-Day Free Trial",
     href: "/auth/signup",
-  },
-  {
-    name: "Enterprise",
-    price: "Custom",
-    period: "per team",
-    highlight: false,
-    badge: null,
-    features: [
-      "Everything in Pro",
-      "Team performance dashboard",
-      "Bulk candidate screening",
-      "Custom question banks",
-      "SSO & security compliance",
-      "Dedicated account manager",
-    ],
-    cta: "Contact Sales",
-    href: "mailto:enterprise@interviewmock.ai",
   },
 ];
 
@@ -181,12 +165,12 @@ export default function Home() {
             <Zap size={14} /> #1 AI Interview Preparation Platform
           </div>
           <h1 className={styles.heroTitle}>
-            All-in-One Virtual Interview &amp;<br />
-            <span className={styles.heroGradient}>AI Hiring Platform</span>
+            Master Your Next <br />
+            <span className={styles.heroGradient}>Software Engineering Interview</span>
           </h1>
           <p className={styles.heroSub}>
-            AI mock interviews, real-time coaching, body language analysis, and
-            ATS-optimised resumes for job seekers. Powering the complete hiring journey.
+            The ultra-personalized AI preparation platform for engineering students.
+            Practice coding, system design, and behavioral mocks with real-time feedback.
           </p>
           <div className={styles.heroCtas}>
             <Link href="/interviews/start" className={styles.ctaPrimary}>
@@ -377,7 +361,7 @@ export default function Home() {
           <h2>Start Your AI Interview Preparation Journey Today</h2>
           <p>Join 100,000+ candidates who mastered their skills. Instant access — no credit card needed.</p>
           <div className={styles.heroCtas}>
-            <Link href="/interviews/start" className={styles.ctaPrimary}>
+            <Link href="/auth/signin" className={styles.ctaPrimary}>
               <Play size={18} /> Start Free Practice
             </Link>
             <Link href="/dashboard" className={styles.ctaSecondary}>
