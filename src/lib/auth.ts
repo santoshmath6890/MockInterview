@@ -29,6 +29,12 @@ export const authOptions = {
         GoogleProvider({
             clientId: process.env.GOOGLE_CLIENT_ID || "",
             clientSecret: process.env.GOOGLE_CLIENT_SECRET || "",
+            allowDangerousEmailAccountLinking: true,
+            authorization: {
+                params: {
+                    prompt: "consent select_account",
+                },
+            },
         }),
         CredentialsProvider({
             name: "InterMock Account",
@@ -87,5 +93,6 @@ export const authOptions = {
     ],
     pages: {
         signIn: "/auth/signin",
-    }
+    },
+    debug: true
 };
